@@ -6,6 +6,8 @@ import numpy as np
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error, mean_absolute_percentage_error
 from spearman import Spearman
+import math 
+from fidelity import Fidelity
 
 class BenchmarkUtils:
     def __init__(self, base_path):
@@ -204,6 +206,10 @@ class BenchmarkUtils:
                         # seed: {nbEvalProg, nbEvalTeams, ...} -> (double_base, seed): {nbEvalProg, nbEvalTeams, ...}
                         binded_data = (lambda data, instrSet_dataType: {(instrSet_dataType, key): value for key, value in data.items()})(data, subfolder)
 
+                        for values in binded_data.values():
+                            # convert string to list of int 
+                            values['traceTeamIds']  = [int(item) for item in values.get('traceTeamIds').split(", ")]    
+
                         # Update dic_graph_informations with data from the current file
                         dic_graph_informations.update(binded_data)
                 except Exception as e:
@@ -281,8 +287,8 @@ class BenchmarkUtils:
                 # energy
                 dic_graph_traversal_analysis[key]['singleTraversalAverageEnergyConsumption'] = \
                     round(dic_graph_traversal_analysis[key]['singleTraversalAverageEnergyConsumption'] * 1000, 4)
-                dic_graph_traversal_analysis[key]['singleTraversalPooledstdDevEnergyConsumption'] = \
-                    round(dic_graph_traversal_analysis[key]['singleTraversalPooledstdDevEnergyConsumption'] * 1000, 4)
+                dic_graph_traversal_analysis[key]['singleTraversalStdDevEnergyConsumption'] = \
+                    round(dic_graph_traversal_analysis[key]['singleTraversalStdDevEnergyConsumption'] * 1000, 4)
                 dic_graph_traversal_analysis[key]['singleTraversalEnergyConsumptionUnit'] = "nJ"
 
         return dic_graph_traversal_analysis
@@ -344,21 +350,26 @@ class BenchmarkUtils:
     def compute_graph_traversal_estimations(self, graph_traversal_informations: dict, 
         instruction_level_analysis: dict, instructions: dict, dic_tpg_infos: dict):
 
-        x_values = [1, 2, 3, 4, 5]
-        y_values = [0.5717, 3.216, 4.7406, 6.2652, 7.7898]
+        x_values = [2, 3, 4, 5]
+        y_values_double2 = [3.2756, 4.8597, 6.4795, 8.0043] # 2nd batch of measures
+        y_values_int2 = [1.3102, 1.7033, 2.0964, 2.418] # 2nd batch of measures
 
         # Reshape x values to be a 2D array (required by sklearn)
         x = np.array(x_values).reshape(-1, 1)
-        y = np.array(y_values)
+        y_double = np.array(y_values_double2)
+        y_int = np.array(y_values_int2)
         
         # Create and fit the linear regression model
-        model = LinearRegression()
-        model.fit(x, y)
+        model_double = LinearRegression()
+        model_double.fit(x, y_double)
+
+        model_int = LinearRegression()
+        model_int.fit(x, y_int)
 
         self.print_colored("div_double_asm_move_6reg_input1", "orange") #40 20
         graph_traversal_estimations = {}
         for key in graph_traversal_informations:
-                
+
             # find cost of programs using instr individual cost and instruction usage
             instrSet_dataType = key[0]
             seed = key[1]
@@ -377,27 +388,29 @@ class BenchmarkUtils:
             graph_traversal_estimations[key]['program_latency'] = round(graph_traversal_estimations[key]['program_latency'], 4)
 
             # find cost of teams using linear Reg 
-            # split traceTeamIds to get a list of values 
-            traceTeamIds_char = graph_traversal_informations[key]['traceTeamIds'].split(", ")
-            
-            # number of outgoing edges for this team 
-            traceTeamIds_int = [int(item) for item in traceTeamIds_char]
-            #print(traceTeamIds_int)
 
-            traceTIds_nbOutgEdges = list(map(lambda x: dic_tpg_infos[key[0]].get(str(x)), traceTeamIds_int))
-            #print(traceTIds_nbOutgEdges)
-                        
-            # Predict the corresponding y value for the new x (traceTIds_nbOutgEdges)
-            graph_traversal_estimations[key]['team_latency'] += round(float(model.predict(np.array(traceTIds_nbOutgEdges).reshape(-1,1)).sum()*1e3), 4)
-    
+            # Using LinearReg, Predict the corresponding y value for the new x 
+            # 1 outgoingEdge is a special value since the linearReg starts with 2 outgoingEdges 
+            for nbOutgEdges in graph_traversal_informations[key]['traceTeamIds']:
+                if "int" in instrSet_dataType:
+                    if nbOutgEdges == 1:
+                        graph_traversal_estimations[key]['team_latency'] += 0.5241 # exceptions
+                    else:
+                        graph_traversal_estimations[key]['team_latency'] += model_int.predict(np.array(nbOutgEdges).reshape(-1,1))
+                else:
+                    if nbOutgEdges == 1:
+                        graph_traversal_estimations[key]['team_latency'] += 0.5718 # exceptions
+                    else:
+                        graph_traversal_estimations[key]['team_latency'] += model_double.predict(np.array(nbOutgEdges).reshape(-1,1))
+            graph_traversal_estimations[key]["team_latency"] = round(float(graph_traversal_estimations[key]["team_latency"] * 1e3), 4) # convert us to ns  
         return graph_traversal_estimations
 
-    # check if number of key and each key id are the same 
+    # check if number of keys and each key id are the same 
     def check_keys(self, graph_traversal_analysis, graph_informations):
         if len(graph_traversal_analysis.keys()) != len(graph_informations.keys()):
             raise ValueError("length of graph_traversal_analysis : " + \
                 str(len(graph_traversal_analysis.keys())) + \
-                "differ from length of graph_informations : " + \
+                " differ from length of graph_informations : " + \
                 str(len(graph_informations.keys())))
         for key in graph_traversal_analysis.keys():
             if graph_informations.get(key) is None:
@@ -409,21 +422,48 @@ class BenchmarkUtils:
         if display:
             print(f"{key}: Observed: {observed} {observed_unit}, Predicted_Prog: {predictedP} {observed_unit} ({predictedP_ratio}%), Predicted_Team: {predictedT} {observed_unit} ({predictedT_ratio}%)")
             if graph_informations:
-                print(f"{graph_informations}\n")
+                print(f"{graph_informations}")
+            print()
+
+    # Mean Squared Error (MSE): measures the average squared difference 
+    # between predicted values and the actual values in the dataset.
+    def MSE(self, observed_values :list, predicted_values: list):
+        if len(observed_values) != len(predicted_values):
+            raise ValueError("MSE: observed_values and predicted_values must have the same length")
+            return 
+        MSE = 0 
+        for obs, pred in zip(observed_values, predicted_values):
+            MSE += pow((obs - pred), 2)
+        MSE = round(MSE/len(observed_values),4)
+        return MSE
 
     # Function to calculate metrics and display results
     def calculate_metrics(self, y_true, y_pred, label):
+        absolute_errors = list(map(lambda yt, yp: abs(yp - yt), y_true, y_pred))
+        mae = round(sum(absolute_errors)/len(y_true), 2)
+
+        log_errors = list(map(lambda yt, yp: pow(math.log(yp+1) - math.log(yt+1),2), y_true, y_pred))
+        msle = round(sum(log_errors) / len(y_true), 4)
+
+        my_mse = self.MSE(y_true, y_pred)
         mse = round(mean_squared_error(y_true, y_pred), 4)
+        rmse = math.sqrt(mse)
         mape = round(mean_absolute_percentage_error(y_true, y_pred), 4)
-        print(f"{label} - MSE: {mse}, MAPE: {mape}")
+        print(f"{label} - MSLE: {msle}, MAE: {mae}, RMSE: {rmse}, MSE: {mse}, my_MSE: {my_mse}, MAPE: {mape}")
 
     # General evaluation function 
     def evaluate_case(self, graph_traversal_analysis, graph_traversal_estimations, graph_informations, label, display=True):
         y_true, y_pred = [], []
         observations, predictionsP, predictionsT = [], [], []
+        list_graph_traversal = []
         for key, value in graph_traversal_analysis.items():
             # key[0] is data_type_instr_set, key[1] is the seed for this estimation 
             if key[0] == label and (estimation := graph_traversal_estimations.get(key)) is not None:
+                
+                # print(graph_informations.get(key))
+                graph_traversal = graph_informations[key]['traceTeamIds']
+                list_graph_traversal.append(graph_traversal)
+
                 observed = value['singleTraversalAverageExecutionTime']
                 observed_unit = value['singleTraversalexecutionTimeUnit']
                 
@@ -439,25 +479,35 @@ class BenchmarkUtils:
 
                 y_true.append(observed)
                 y_pred.append(predictedP + predictedT)
+                #print(graph_informations.get(key))
                 self.print_observation(key, observed, observed_unit, predictedP, predictedT, predictedP_ratio, predictedT_ratio, graph_informations.get(key), display)
-        
+
+        # print(list_graph_traversal)
         sp = Spearman()
-        tolerance_percentage = 5
 
-        spearman_rho_P = round(sp.spearman_rank_correlation_with_percentage_tolerance(observations, predictionsP, tolerance_percentage), 4)
-        print("Programs, Spearman's rank correlation, tolerance(" + str(tolerance_percentage) + "%):", spearman_rho_P)
+        # pourcentage
+        # tolerance_percentage = 5
 
-        spearman_rho_T = round(sp.spearman_rank_correlation_with_percentage_tolerance(observations, predictionsT, tolerance_percentage), 4)
-        print("Teams, Spearman's rank correlation, tolerance(" + str(tolerance_percentage) + "%):", spearman_rho_T)
+        # spearman_rho_P = round(sp.spearman_rank_correlation_with_percentage_tolerance(observations, predictionsP, tolerance_percentage), 4)
+        # print("Programs, Spearman's rank correlation, tolerance(" + str(tolerance_percentage) + "%):", spearman_rho_P)
 
-        print()
-        tolerance = 100 # ns 
+        # spearman_rho_T = round(sp.spearman_rank_correlation_with_percentage_tolerance(observations, predictionsT, tolerance_percentage), 4)
+        # print("Teams, Spearman's rank correlation, tolerance(" + str(tolerance_percentage) + "%):", spearman_rho_T)
 
+        # valeur absolue 
+        tolerance = 1000 #1000 # ns 
+
+        # Display fidelity - Spearman's rank correlation
+        #print(f"tolerance: {tolerance} ns")
+        
         spearman_rho_P = round(sp.spearman_rank_correlation(observations, predictionsP, tolerance), 4)
-        print("Programs, Spearman's rank correlation, tolerance(" + str(tolerance) + " ns):", spearman_rho_P)
+        print(f"Programs fidelity: {spearman_rho_P}")
 
         spearman_rho_T = round(sp.spearman_rank_correlation(observations, predictionsT, tolerance), 4)
-        print("Teams, Spearman's rank correlation, tolerance(" + str(tolerance) + " ns):", spearman_rho_T)
-        print()
-
+        print(f"Teams fidelity: {spearman_rho_T}")
+        
         self.calculate_metrics(y_true, y_pred, label)
+
+        fd = Fidelity()
+        fd.fidelity_plot(observations, predictionsP, predictionsT, list_graph_traversal, label)
+
