@@ -9,38 +9,49 @@
 #include "instructions.h"
 #include "PendulumLearningEnvironment.h"
 
-// number of seeds to try before stopping the search for new graph traversals
-#define DEFAULT_NB_SEEDS 1e5 // 2000
+#define DEFAULT_NB_SEEDS_TO_SEARCH 1E5 // number of seeds used to find graph traversals
+#define NB_VALUES_PER_CLASS 25 // number of occurences of each graph traversal we want to have
 // #define VERBOSE
 
-/// @brief stores the elements required at the start
-/// of a graph traversal measurement.
+/* Pourquoi générer des seeds pour la traversée de graphe ?
+
+Dans le cadre des TPGs, une seed définit une position de l’environnement d’apprentissage utilisée pour l’évaluation. 
+Le script de génération de seeds sert à équilibrer les parcours de graphe, c’est-à-dire à garantir que chaque trajet 
+réalisable dans le graphe soit représenté le même nombre de fois.
+
+Lors de l’inférence, cependant, les TPGs manifestent une préférence pour certaines actions, et donc pour certains parcours. 
+Cela reflète leur capacité à s’adapter aux situations rencontrées dans l’environnement (par exemple sortir d’un blocage 
+contre un mur ou stabiliser un pendule inversé). Autrement dit, le graphe du TPG n’explore pas ses parcours de manière 
+équilibrée par défaut.
+
+Ce biais n’affecte pas directement la qualité de la réponse du TPG face à son environnement d’apprentissage. En revanche, 
+il complique l’évaluation des performances. En effet, si l’on se contente d’observer les parcours réellement suivis par 
+le TPG à partir de quelques positions tirées aléatoirement dans l’environnement, certaines actions/parcours seront 
+sous-représentés.
+
+Pour obtenir des statistiques fiables, il est donc nécessaire de mesurer chaque type de parcours le même nombre de fois, 
+y compris ceux qui seraient rares lors d’une exécution normale en inférence.
+*/
+
+/// @brief this code generates and stores the parameters required at the start
+/// of an ensemble of graph traversal measurements.
+/// Graph traversal measurements are use to compute metrics 
+
 /// The storing of traceTeamIds, which represents the
 /// path of the graph traversal is stored for indicative
 /// purpose.
-struct graphTraversalInitializer
-{
-    /// initial values
-    double angle;
-    double velocity;
-    uint32_t seed;
-    /// identifiers for each traversed Team
-    std::list<int> traceTeamIds;
-};
 
-/// @brief specify if the seeds are randomized in the output header file
+/// specify if the seeds are randomized in the output header file
 /// allows to distribute the computation and be less dependent to the heating
 /// of the chip.
-enum RandomizeOption
-{
-    DisableRandomize = 0,
-    EnableRandomize = 1
-};
+bool randomizeSeeds = true;
 
-/// @brief Function to write data from two arrays to a CSV file
-void storeToCProgram(
+/// @brief Function to write the content of inferenceTraceInfos to a C Header file called
+/// seeds_nbActoinsToTerminal.h, used to write starting position of the angle, velocity of 
+/// Learning Environment 
+void storeToHeaderFile(
     const std::string &filename,
-    const std::map<std::list<int>, std::vector<graphTraversalInitializer>> mapGTI,
+    const std::map<std::list<int>, std::vector<TPG::InferenceTraceInfos>> mapITI,
     bool randomize);
 
 int main(int argc, char *argv[])
@@ -70,7 +81,7 @@ int main(int argc, char *argv[])
 
     std::filesystem::path dotPath(argv[1]);
     unsigned int initial_seed;
-    int nbSeeds = DEFAULT_NB_SEEDS;
+    int nbSeedsToSearch = DEFAULT_NB_SEEDS_TO_SEARCH;
 
     try
     {
@@ -117,11 +128,11 @@ int main(int argc, char *argv[])
     executionInfos.assignIdentifiers((const TPG::TPGTeamInstrumented *)root);
 
     // We don't know the size of the following struct at compile time
-    // since we want 10 occurences of each graph traversals and we don't
+    // since we want NB_VALUES_PER_CLASS occurences of each graph traversals and we don't
     // know how many graph traversal there can be for a given TPG a priori
     // Graph traversal = combinations of Team traversed before reaching action
 
-    std::map<std::list<int>, std::vector<graphTraversalInitializer>> mapGTI;
+    std::map<std::list<int>, std::vector<TPG::InferenceTraceInfos>> mapITI;
 
     /* TPG Inference */
     int continue_search = 0;
@@ -129,7 +140,7 @@ int main(int argc, char *argv[])
 
     do
     {
-        for (int j = 0; j < nbSeeds; j++)
+        for (int j = 0; j < nbSeedsToSearch; j++)
         {
             // generate the seed, find associated angle and velocity
             uint32_t seed = rand();
@@ -146,7 +157,7 @@ int main(int argc, char *argv[])
             executionInfos.analyzeExecution(tee, tpgGraph, seed, angle, velocity);
         }
 
-        // ended a serie of search through nbSeeds
+        // ended a serie of search through nbSeedsToSearch
 
         // retrieve vecInfTraceInfos
         std::vector<TPG::InferenceTraceInfos> vecInferenceTraceInfos = executionInfos.getVecInferenceTraceInfos();
@@ -157,46 +168,35 @@ int main(int argc, char *argv[])
             // graph Traversals  = list<int> traceTeamIds
 
             // if the key doesnt exist in the map, insert it with its value
-            if (!mapGTI.count(infTraceInfos.traceTeamIds))
+            if (!mapITI.count(infTraceInfos.traceTeamIds))
             {
-                // create the value (gTI) gTI = mean to init the TPG to do the graphTraversal
-                graphTraversalInitializer gTI;
-                gTI.seed = infTraceInfos.seed;
-                gTI.traceTeamIds = infTraceInfos.traceTeamIds;
-                gTI.angle = infTraceInfos.angle;
-                gTI.velocity = infTraceInfos.velocity;
-                std::vector<graphTraversalInitializer> vecgTI = {gTI};
-                // insert key (graphTraversal), value (gTI)
-                mapGTI.insert({infTraceInfos.traceTeamIds, vecgTI});
+                //insert the infTraceInfos
+                std::vector<TPG::InferenceTraceInfos> vecITI = {infTraceInfos};
+                // insert key (graphTraversal), value (iTI)
+                mapITI.insert({infTraceInfos.traceTeamIds, vecITI});
             }
 
-            // else if the key is already present but we have less than 10 values and the seed is not already in the map,
+            // else if the key is already present but we have less than NB_VALUES_PER_CLASS values and the seed is not already in the map,
             // insert the value
             else
             {
-                if (mapGTI[infTraceInfos.traceTeamIds].size() < 10)
+                if (mapITI[infTraceInfos.traceTeamIds].size() < NB_VALUES_PER_CLASS)
                 {
 
-                    // iterate over the vector mapGTI[infTraceInfos.traceTeamIds] to make sure the seed
+                    // iterate over the vector mapITI[infTraceInfos.traceTeamIds] to make sure the seed
                     // we want to add is not already present
                     int collision = 0;
-                    for (graphTraversalInitializer gti : mapGTI[infTraceInfos.traceTeamIds])
+                    for (TPG::InferenceTraceInfos iTI : mapITI[infTraceInfos.traceTeamIds])
                     {
-                        if (infTraceInfos.seed == gti.seed)
+                        if (infTraceInfos.seed == iTI.seed)
                         {
                             collision++;
                         }
                     }
                     if (!collision)
                     {
-                        // create the value (gTI) gTI = mean to init the TPG to do the graphTraversal
-                        graphTraversalInitializer gTI;
-                        gTI.seed = infTraceInfos.seed;
-                        gTI.traceTeamIds = infTraceInfos.traceTeamIds;
-                        gTI.angle = infTraceInfos.angle;
-                        gTI.velocity = infTraceInfos.velocity;
-                        // insert key (graphTraversal), value (gTI)
-                        mapGTI[infTraceInfos.traceTeamIds].push_back(gTI);
+                        // insert infTraceInfos in pre-existing vector at key infTraceInfos.traceTeamIds of the map mapITI
+                        mapITI[infTraceInfos.traceTeamIds].push_back(infTraceInfos);
                     }
                     else
                     {
@@ -208,12 +208,14 @@ int main(int argc, char *argv[])
             // else discard key, value pair
         }
 
-        // Do we have a balanced map, X values for each graph traversal
+        // Do we have a balanced map ? i.e the same number of values for each graph traversal (NB_VALUES_PER_CLASS)
+        // if yes, stop searching
+        // if not, continue searching, meaning go over new seeds, and exceed nbSeedsToSearch. 
         int balanced = 1;
-        for (std::map<std::list<int>, std::vector<graphTraversalInitializer>>::iterator it = mapGTI.begin(); it != mapGTI.end(); it++)
+        for (std::map<std::list<int>, std::vector<TPG::InferenceTraceInfos>>::iterator it = mapITI.begin(); it != mapITI.end(); it++)
         {
-            const std::vector<graphTraversalInitializer> &gti = it->second;
-            if (gti.size() < 10)
+            const std::vector<TPG::InferenceTraceInfos> &iti = it->second;
+            if (iti.size() < NB_VALUES_PER_CLASS)
             {
                 balanced = 0;
             }
@@ -221,7 +223,7 @@ int main(int argc, char *argv[])
 
         // if not balanced -> continue_serach
         continue_search = !balanced;
-        total_nb_seeds += nbSeeds;
+        total_nb_seeds += nbSeedsToSearch;
 
         // clear vecInferenceTraceInfos
         executionInfos.clear();
@@ -229,11 +231,11 @@ int main(int argc, char *argv[])
     } while (continue_search);
 
     std::cout << "total seeds searched: " << total_nb_seeds << std::endl;
-    std::cout << "graph traversal: " << mapGTI.size() << std::endl;
-    for (std::map<std::list<int>, std::vector<graphTraversalInitializer>>::iterator it = mapGTI.begin(); it != mapGTI.end(); it++)
+    std::cout << "graph traversal: " << mapITI.size() << std::endl;
+    for (std::map<std::list<int>, std::vector<TPG::InferenceTraceInfos>>::iterator it = mapITI.begin(); it != mapITI.end(); it++)
     {
         const std::list<int> &teams = it->first;
-        const std::vector<graphTraversalInitializer> &gti = it->second;
+        const std::vector<TPG::InferenceTraceInfos> &iti = it->second;
 
         std::cout << "[";
         for (int t : teams)
@@ -241,20 +243,25 @@ int main(int argc, char *argv[])
             std::cout << "T" << t << ", ";
         }
         std::cout << "]" << std::endl;
-        std::cout << gti.size() << "\n";
+        std::cout << iti.size() << "\n";
     }
 
     // Write data to CSV file
-    storeToCProgram("Results/seeds_nbActionsToTerminal.h", mapGTI, EnableRandomize);
+    storeToHeaderFile((dotPath.parent_path().string() + "/../PreCalcul/seeds_nbActionsToTerminal.h").c_str(), mapITI, randomizeSeeds);
 
     // Empty the vec of InferenceTraceInfos from executionInfos which has current TPG execution context in it
-    //executionsInfos.clear();
+    executionInfos.clear();
 
     // Re-fill it with the values from the map we are keeping
-    //executionInfos.set();
-
+    std::vector<TPG::InferenceTraceInfos> overallInfTraceInfos; 
+    for (std::map<std::list<int>, std::vector<TPG::InferenceTraceInfos>>::iterator it = mapITI.begin(); it != mapITI.end(); it++)
+    {
+        const std::vector<TPG::InferenceTraceInfos>& iTI = it->second;
+        copy(iTI.begin(), iTI.end(), back_inserter(overallInfTraceInfos));
+    }
+    
+    executionInfos.setVecInferenceTraceInfos(overallInfTraceInfos);
     executionInfos.writeTPGtoJson((dotPath.parent_path().string() + "/../training/tpgInfos.json").c_str());
-
     executionInfos.writeInfosToJson((dotPath.parent_path().string() + "/../training/executionInfos.json").c_str());
 
     std::cout << "End program" << std::endl;
@@ -262,9 +269,9 @@ int main(int argc, char *argv[])
     return 0;
 }
 
-void storeToCProgram(
+void storeToHeaderFile(
     const std::string &filename,
-    const std::map<std::list<int>, std::vector<graphTraversalInitializer>> mapGTI,
+    const std::map<std::list<int>, std::vector<TPG::InferenceTraceInfos>> mapITI,
     bool randomize)
 {
 
@@ -285,13 +292,13 @@ void storeToCProgram(
     // C++17 structured binding, mutiples vars initialized from tuple
     // used to unpack the key-value pair in the map
     int id_GT = 0;
-    for (const auto &[_, vecGTI] : mapGTI)
+    for (const auto &[_, vecITI] : mapITI)
     {
-        for (auto const &gti : vecGTI)
+        for (auto const &iti : vecITI)
         {
-            angles.push_back(gti.angle);
-            velocities.push_back(gti.velocity);
-            seeds.push_back(gti.seed);
+            angles.push_back(iti.angle);
+            velocities.push_back(iti.velocity);
+            seeds.push_back(iti.seed);
             ids_graph_traversals.push_back(id_GT);
         }
         id_GT++;
@@ -315,7 +322,8 @@ void storeToCProgram(
     // write Header
     file << "#ifndef SEEDS_H\n"
          << "#define SEEDS_H\n\n"
-         << "#define NB_SEED " << nbValues << "\n\n";
+         << "#define NB_SEED " << nbValues << "\n"
+         << "#define NB_VALUES_PER_CLASS " << NB_VALUES_PER_CLASS << "\n\n";
 
     // Helper lambda to write an array
     auto writeArray = [&file](const std::string &name, const auto &data, const std::vector<size_t> &indices)
