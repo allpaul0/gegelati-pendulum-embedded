@@ -240,6 +240,7 @@ if verbose
   puts "pendulum trace : #{pendulumTrace}"
   puts "instruction-level analysis : #{instructionLevelAnalysis}"
   puts "graph-level analysis : #{graphLevelAnalysis}" 
+  puts "pendulumTrace: #{pendulumTrace}" 
 end
 
 
