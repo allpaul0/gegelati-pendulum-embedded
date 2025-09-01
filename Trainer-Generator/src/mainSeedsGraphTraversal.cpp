@@ -294,20 +294,29 @@ void storeToHeaderFile(
     std::vector<unsigned int> seeds;
     std::vector<unsigned int> ids_graph_traversals;
 
-    // C++17 structured binding, mutiples vars initialized from tuple
-    // used to unpack the key-value pair in the map
+    // Write traversal mapping as comments
+    file << "// ===== Graph Traversal Mapping =====\n";
     int id_GT = 0;
-    for (const auto &[_, vecITI] : mapITI)
+    for (const auto &[traceTeams, vecITI] : mapITI)
     {
-        for (auto const &iti : vecITI)
-        {
+        file << "// [" << id_GT << "] -> [";
+        bool first = true;
+        for (int t : traceTeams) {
+            if (!first) file << " -> ";
+            file << "T" << t;
+            first = false;
+        }
+        file << "]\n";
+
+        // collect values
+        for (auto const &iti : vecITI) {
             dataSources.push_back(iti.dataSourcesLE);
             seeds.push_back(iti.seed);
             ids_graph_traversals.push_back(id_GT);
         }
         id_GT++;
-        // write as a comment the graph traversal associated to id_GT in the header file
     }
+    file << "// ===================================\n\n";
 
     // Determine number of values
     // Fill a vector with indices 0, 1, ..., nbValues-1
