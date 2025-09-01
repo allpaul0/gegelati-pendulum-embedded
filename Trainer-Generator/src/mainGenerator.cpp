@@ -7,14 +7,19 @@
 #include "instructions.h"
 #include "PendulumLearningEnvironment.h"
 
+// The mainGenerator target is used to generate C code from a trained TPG graph.
+// The goal is also to clean the TPG from unused vertices and teams.  
+// This operatoin is done by replaying the TPG on a set of seeds, and removing all unused vertices and teams.
+// This operation is also referred to as CodeGen. 
+
 // Import trained TPG from dot
 // Give TPGFactoryInstrumented
 // Evaluate
 // clearHicthhickers()
 // Export dot file
 
-#define DEFAULT_NB_ACTIONS 1000
-#define DEFAULT_NB_SEEDS 100
+#define DEFAULT_NB_ACTIONS 1E3 // maximum number of actions to perform on the Learning Environment during inference
+#define DEFAULT_NB_SEEDS_TO_SEARCH 1E3 // number of seeds to use to replay the TPG and identify useful edges & verticese
 
 int main(int argc, char *argv[]) {
     
@@ -28,28 +33,32 @@ int main(int argc, char *argv[]) {
 #endif
 
     /*
-     * This program needs 1 argument :
+     * This program needs 2 arguments :
      * - argv[1] : path to the .dot file of the TPG to be used, if relative path, starts from call pwd
+     * - argv[2] : seed
      */
 
     /* Checking arguments */
 
-    if(argc < 3){
+    if(argc < 3)
+    {
         std::cerr << "Missing arguments, this program needs (in order) : the path to the .dot file, a seed." << std::endl;
         exit(1);
     }
 
     std::filesystem::path dotPath(argv[1]);
     unsigned int initial_seed;
-    int nbActions = DEFAULT_NB_ACTIONS;
-    int nbSeeds = DEFAULT_NB_SEEDS;
+    int nbSeeds = DEFAULT_NB_SEEDS_TO_SEARCH;
+    int maxNbActions = DEFAULT_NB_ACTIONS;
 
     std::cout << "nbSeeds: " << nbSeeds << std::endl;
 
-    try{
+    try
+    {
         initial_seed = (unsigned int) std::stoi(argv[2]);
     }
-    catch (const std::invalid_argument& e){
+    catch (const std::invalid_argument& e)
+    {
         std::cerr << "seed is not an int" << std::endl;
         exit(1);
     }
@@ -95,6 +104,8 @@ int main(int argc, char *argv[]) {
     const TPG::TPGVertex* root(tpgGraph.getRootVertices().back());
     TPG::TPGExecutionEngineInstrumented tee(env);
     
+    // variables to compare between themselves, to make sure of the functional correctness of the pruning
+    // i.e. number of actions performed and score reached for each seed
     int scorePruned[nbSeeds], scoreOrig[nbSeeds], idActionsPruned[nbSeeds], idActionsOrig[nbSeeds];
 
 
@@ -111,7 +122,9 @@ int main(int argc, char *argv[]) {
         
         //std::cout << "Inference of original TPG" << std::endl;
         
-        while(idActionsOrig[i] < nbActions && !pendulumLE.isTerminal()){
+        // Inference can either stop because the objective is reached, in this case, the environment
+        // completion check returns true, or because the maximal number of actions (maxNbAxtions) is reached
+        while(idActionsOrig[i] < maxNbActions && !pendulumLE.isTerminal()){
             auto actionID = ((TPG::TPGAction*)(tee.executeFromRoot(*root).back()))->getActionID();
             pendulumLE.doAction(actionID);
             ofs << idActionsOrig[i] << " " << actionID << std::endl;
@@ -137,6 +150,9 @@ int main(int argc, char *argv[]) {
     
     /***** Replay the game to make sure results are unchanged after deleting parts of the TPG (TPG Inference) *****/
     
+    // Should this verification step be done a couple of times in -functional tests- as part of the GEGELATI lib and 
+    // never again in this code ?  
+    
     // output stream for tracabillity of the inference actions
     std::ofstream ofs2 (RESULT_EXPORT_PATH "/tpg_cleaned_inference_actions.txt", std::ofstream::out);
 
@@ -146,7 +162,7 @@ int main(int argc, char *argv[]) {
         idActionsPruned[i] = 0;
         
         //std::cout << "Inference of cleaned TPG code" << std::endl;
-        while(idActionsPruned[i] < nbActions && !pendulumLE.isTerminal()){
+        while(idActionsPruned[i] < maxNbActions && !pendulumLE.isTerminal()){
             auto actionID = ((TPG::TPGAction*)(tee.executeFromRoot(*root).back()))->getActionID();
             pendulumLE.doAction(actionID);
             ofs2 << idActionsPruned[i] << " " << actionID << std::endl;
