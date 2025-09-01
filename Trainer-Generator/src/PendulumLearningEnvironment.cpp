@@ -41,19 +41,19 @@ std::vector<std::reference_wrapper<const Data::DataHandler>> PendulumLearningEnv
 	return result;
 }
 
-void PendulumLearningEnvironment::reset(size_t seed, double *angle, double *velocity, Learn::LearningMode mode){
+void PendulumLearningEnvironment::reset(size_t seed, double* dataSources, Learn::LearningMode mode){
 	// Create seed from seed and mode
 	size_t hash_seed = Data::Hash<size_t>()(seed) ^ Data::Hash<Learn::LearningMode>()(mode);
 
 	// Reset the RNG
 	this->rng.setSeed(hash_seed);
 
-	*angle = this->rng.getDouble(-M_PI, M_PI);
-	*velocity = this->rng.getDouble(-1.0, 1.0);
+	dataSources[0] = this->rng.getDouble(-M_PI, M_PI); // angle
+	dataSources[1] = this->rng.getDouble(-1.0, 1.0); // velocity
 
 	// Set initial state
-	this->setAngle(*angle);
-	this->setVelocity(*velocity);
+	this->setAngle(dataSources[0]);
+	this->setVelocity(dataSources[1]);
 	this->nbActionsExecuted = 0;
 	this->totalReward = 0.0;
 }

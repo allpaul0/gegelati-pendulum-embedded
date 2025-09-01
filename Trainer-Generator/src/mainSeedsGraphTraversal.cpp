@@ -52,6 +52,7 @@ bool randomizeSeeds = true;
 void storeToHeaderFile(
     const std::string &filename,
     const std::map<std::list<int>, std::vector<TPG::InferenceTraceInfos>> mapITI,
+    size_t nbDataSources,
     bool randomize);
 
 int main(int argc, char *argv[])
@@ -110,6 +111,8 @@ int main(int argc, char *argv[])
 
     // Setup environment
     PendulumLearningEnvironment pendulumLE({0.05, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0});
+    size_t nbDataSources = pendulumLE.getDataSources()[0].get().getDimensionsSize().at(0);
+    std::cout << "Number of data sources in the Learning Environment: " << nbDataSources << std::endl;
 
     // Load graph from dot file
     Environment env(set, pendulumLE.getDataSources(), params.nbRegisters, params.nbProgramConstant);
@@ -142,19 +145,21 @@ int main(int argc, char *argv[])
     {
         for (int j = 0; j < nbSeedsToSearch; j++)
         {
-            // generate the seed, find associated angle and velocity
+            // generate the seed, it is used to find an initial value for each dataSource 
+            // of the LearningEnvironment
             uint32_t seed = rand();
-            double angle;
-            double velocity;
+         
+            // Pre-size the vector to hold nbDataSources doubles (angle, velocity)
+            std::vector<double> dataSourcesLE(nbDataSources);
 
             // set the inital pendulum conditions using the seed, sets angle and velocity
-            pendulumLE.reset(seed, &angle, &velocity, Learn::LearningMode::TESTING);
+            pendulumLE.reset(seed, dataSourcesLE.data(), Learn::LearningMode::TESTING);
 
             // execute one action, trace it, and move to the next seed.
             tee.executeFromRoot(*root);
 
             // retrieve graph traversal informations from TPG and tee
-            executionInfos.analyzeExecution(tee, tpgGraph, seed, angle, velocity);
+            executionInfos.analyzeExecution(tee, tpgGraph, seed, dataSourcesLE);
         }
 
         // ended a serie of search through nbSeedsToSearch
@@ -247,7 +252,7 @@ int main(int argc, char *argv[])
     }
 
     // Write data to CSV file
-    storeToHeaderFile((dotPath.parent_path().string() + "/../PreCalcul/seeds_nbActionsToTerminal.h").c_str(), mapITI, randomizeSeeds);
+    storeToHeaderFile((dotPath.parent_path().string() + "/../PreCalcul/seeds_nbActionsToTerminal.h").c_str(), mapITI, nbDataSources, randomizeSeeds);
 
     // Empty the vec of InferenceTraceInfos from executionInfos which has current TPG execution context in it
     executionInfos.clear();
@@ -272,6 +277,7 @@ int main(int argc, char *argv[])
 void storeToHeaderFile(
     const std::string &filename,
     const std::map<std::list<int>, std::vector<TPG::InferenceTraceInfos>> mapITI,
+    size_t nbDataSources,
     bool randomize)
 {
 
@@ -284,8 +290,7 @@ void storeToHeaderFile(
     }
 
     // Collect all data into vectors
-    std::vector<double> angles;
-    std::vector<double> velocities;
+    std::vector<std::vector<double>> dataSources; // [nbValues][NB_DATA_SOURCES]
     std::vector<unsigned int> seeds;
     std::vector<unsigned int> ids_graph_traversals;
 
@@ -296,61 +301,83 @@ void storeToHeaderFile(
     {
         for (auto const &iti : vecITI)
         {
-            angles.push_back(iti.angle);
-            velocities.push_back(iti.velocity);
+            dataSources.push_back(iti.dataSourcesLE);
             seeds.push_back(iti.seed);
             ids_graph_traversals.push_back(id_GT);
         }
         id_GT++;
+        // write as a comment the graph traversal associated to id_GT in the header file
     }
 
     // Determine number of values
-    size_t nbValues = angles.size();
-
-    // If randomize is true, shuffle the indices
+    // Fill a vector with indices 0, 1, ..., nbValues-1
+    size_t nbValues = dataSources.size();
     std::vector<size_t> indices(nbValues);
-    // Fill with 0, 1, ..., nbValues-1
     std::iota(indices.begin(), indices.end(), 0);
 
-    if (randomize)
-    {
-        std::random_device rd;
-        std::mt19937 g(rd());
+    // Randomly shuffle indices if requested
+    if (randomize) {
+        unsigned int seed = 0; 
+        std::mt19937 g(seed);
         std::shuffle(indices.begin(), indices.end(), g);
     }
 
-    // write Header
+    // Write Header
     file << "#ifndef SEEDS_H\n"
-         << "#define SEEDS_H\n\n"
-         << "#define NB_SEED " << nbValues << "\n"
-         << "#define NB_VALUES_PER_CLASS " << NB_VALUES_PER_CLASS << "\n\n";
+    << "#define SEEDS_H\n\n"
+    << "#define NB_SEED " << nbValues << "\n"
+    << "#define NB_VALUES_PER_CLASS " << NB_VALUES_PER_CLASS << "\n\n";
 
-    // Helper lambda to write an array
-    auto writeArray = [&file](const std::string &name, const auto &data, const std::vector<size_t> &indices)
+
+    // Write dataSourcesLE arrays (split into per-feature arrays)
+    for (size_t featureIdx = 0; featureIdx < nbDataSources; ++featureIdx) 
     {
-        using DataType = typename std::decay<decltype(data[0])>::type;
-        file << "static const "
-             << (std::is_same_v<DataType, double> ? "double" : "unsigned int")
-             << " " << name << "[NB_SEED] = {";
+        file << "static const double dataSourcesLE_" << featureIdx << "[NB_SEED] = {";
+        
         for (size_t i = 0; i < indices.size(); i++)
         {
-            if (i > 0)
+            if (i > 0){
                 file << ", ";
-            file << data[indices[i]];
+            }
+            
+            file << dataSources[indices[i]][featureIdx];
         }
+            
         file << "};\n";
-    };
+    }
 
-    // Write arrays
-    writeArray("angles", angles, indices);
-    writeArray("velocities", velocities, indices);
-    writeArray("seeds", seeds, indices);
-    writeArray("ids_graph_traversals", ids_graph_traversals, indices);
 
-    file << "\n";
+    // Write seeds
+    file << "static const uint64_t seeds[NB_SEED] = {";
+    for (size_t i = 0; i < indices.size(); i++)
+    {
+        if (i > 0){
+            file << ", ";
+        }
+        
+        file << seeds[indices[i]];
+        
+    }
+    
+    file << "};\n";
 
-    // write Footer
-    file << "#endif /* SEEDS_H */";
+
+    // Write ids_graph_traversals
+    
+    file << "static const unsigned int ids_graph_traversals[NB_SEED] = {";
+    
+    for (size_t i = 0; i < indices.size(); i++)
+    {
+        if (i > 0)
+        {
+            file << ", ";
+        }
+        file << ids_graph_traversals[indices[i]];
+    }
+    file << "};\n";
+
+
+    file << "\n#endif // SEEDS_H\n";
 
     file.close();
 
