@@ -47,13 +47,19 @@ y compris ceux qui seraient rares lors d’une exécution normale en inférence.
 bool randomizeSeeds = true;
 
 /// @brief Function to write the content of inferenceTraceInfos to a C Header file called
-/// seeds_nbActoinsToTerminal.h, used to write starting position of the angle, velocity of 
+/// seeds_nbActoinsToTerminal.h, used to write starting position of dataSources of the 
 /// Learning Environment 
 void storeToHeaderFile(
     const std::string &filename,
     const std::map<std::list<int>, std::vector<TPG::InferenceTraceInfos>> mapITI,
     size_t nbDataSources,
     bool randomize);
+
+/// @brief Function to extract all doubles from a DataHandler
+/// @param handler the DataHandler to extract doubles from
+/// @return a vector of doubles extracted from the DataHandler
+std::vector<double> extractAllDoubles(const Data::DataHandler& handler);
+
 
 int main(int argc, char *argv[])
 {
@@ -148,12 +154,17 @@ int main(int argc, char *argv[])
             // generate the seed, it is used to find an initial value for each dataSource 
             // of the LearningEnvironment
             uint32_t seed = rand();
-         
-            // Pre-size the vector to hold nbDataSources doubles (angle, velocity)
-            std::vector<double> dataSourcesLE(nbDataSources);
 
-            // set the inital pendulum conditions using the seed, sets angle and velocity
-            pendulumLE.reset(seed, dataSourcesLE.data(), Learn::LearningMode::TESTING);
+            // set the inital pendulum conditions using the seed
+            pendulumLE.reset(seed, Learn::LearningMode::TESTING);
+
+            // get the data sources from the LE after reset to store them in the inferenceTraceInfos   
+            std::vector<std::reference_wrapper<const Data::DataHandler>> dataHandlers = pendulumLE.getDataSources();
+            
+            // extract all dataSoures under the type double from the DataHandler
+            // The PendulumLE has only one DataHandler with 2 doubles (angle, velocity)
+            const Data::DataHandler& handler = dataHandlers.front().get();
+            std::vector<double> dataSourcesLE = extractAllDoubles(handler);
 
             // execute one action, trace it, and move to the next seed.
             tee.executeFromRoot(*root);
@@ -272,6 +283,22 @@ int main(int argc, char *argv[])
     std::cout << "End program" << std::endl;
 
     return 0;
+}
+
+std::vector<double> extractAllDoubles(const Data::DataHandler& handler)
+{
+    std::vector<double> result;
+
+    // Combien de double sont stockés ?
+    size_t n = handler.getAddressSpace(typeid(const double));
+
+    result.reserve(n);
+    for (size_t i = 0; i < n; i++) {
+        double value = *handler.getDataAt(typeid(const double), i).getSharedPointer<const double>();
+        result.push_back(value);
+    }
+
+    return result;
 }
 
 void storeToHeaderFile(

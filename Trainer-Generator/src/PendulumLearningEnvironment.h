@@ -90,15 +90,12 @@ public:
 	/// Getter for velocity
 	double getVelocity() const;
 
-	/// Inherited via LearningEnvironment
+	/// Inherited via LearningEnvironment, returns a vector of references to the DataHandler.
+	/// Get the data sources for this LearningEnvironment.
 	virtual std::vector<std::reference_wrapper<const Data::DataHandler>> getDataSources() override;
 
 	/// Inherited via LearningEnvironment
 	virtual void reset(size_t seed = 0, Learn::LearningMode mode = Learn::LearningMode::TRAINING) override;
-
-	virtual void reset(size_t seed, double* dataSources, Learn::LearningMode mode = Learn::LearningMode::TESTING);
-
-	void reset(double initalAngle, double initialVelocity);
 
 	/**
 	* \brief Get the action from its associated ID.
