@@ -8,26 +8,27 @@ orange_lin_reg = 0
 
 class Fidelity:  
 
-    def fidelity_plot(self, y_obs, y_pred_progs, y_pred_teams, list_graph_traversal, label):
-        # Create a list of tuples pairing y_obs, y_pred_progs, y_pred_teams, and list_graph_traversal
-        tp_list = list(map(lambda a, b, c, d: (a, b, c, d), y_obs, y_pred_progs, y_pred_teams, list_graph_traversal))
+    def fidelity_plot(self, y_obs, y_pred_progs, y_pred_teams, clustering_list, label):
+        # Create a list of tuples pairing y_obs, y_pred_progs, y_pred_teams, and clustering_list
+        tp_list = list(map(lambda a, b, c, d: (a, b, c, d), y_obs, y_pred_progs, y_pred_teams, clustering_list))
         
         # Sort the list by the observed values (y_obs)
-        sorted_by_obs = sorted(tp_list, key=lambda tup: tup[0])
+        sorted_by_cluster = sorted(tp_list, key=lambda tup: (tup[1], tup[3])) # sorted by 1. cluster id 2. prediction_progs 
 
-        # Extract sorted y_obs, y_pred_progs, y_pred_teams, and sorted_list_graph_traversal values
-        sorted_y_obs, sorted_y_pred_progs, sorted_y_pred_teams, sorted_list_graph_traversal = zip(*sorted_by_obs)
+        # Extract sorted y_obs, y_pred_progs, y_pred_teams, and sorted_clustering_list values
+        sorted_y_obs, sorted_y_pred_progs, sorted_y_pred_teams, sorted_clustering_list = zip(*sorted_by_cluster)
 
         # Create x values as indices for plotting
         x = [i + 1 for i in range(len(y_pred_progs))]
 
         # Add x indices to each tuple
-        sorted_by_obs = list(map(lambda prev_tup, x: (prev_tup + (x,)), sorted_by_obs, x))
-        for tup in sorted_by_obs:
-            print(tup)
+        sorted_by_cluster = list(map(lambda prev_tup, x: (prev_tup + (x,)), sorted_by_cluster, x))
+        
+        # for tup in sorted_by_cluster:
+        #     print(tup)
 
         # Create a set of unique graph traversals
-        l_gt = sorted(set(str(e) for e in sorted_list_graph_traversal))  # Sorted for consistent color order
+        set_clusters = sorted(set(str(e) for e in sorted_clustering_list))  # Sorted for consistent color order 
 
         # Fixed colors for stable elements
         color_obs = "lightblue"
@@ -40,17 +41,16 @@ class Fidelity:
             # Dynamic color map for graph traversals
             cmap = get_cmap("tab20")  # Choose a colormap with many distinct colors
             traversal_colors = {
-                gt: (*cmap(idx / len(l_gt))[:3], 1.0)  # Keep RGB values, force Alpha to 1.0
-                for idx, gt in enumerate(l_gt)
+                gt: (*cmap(idx / len(set_clusters))[:3], 1.0)  # Keep RGB values, force Alpha to 1.0
+                for idx, gt in enumerate(set_clusters)
             }
 
         # Build regressions and plot for each graph traversal
-        for graph_traversal in l_gt:
-            print(graph_traversal)
+        for cluster in set_clusters:
             x_lin = []
             y_lin_obs = []
-            for tup in sorted_by_obs:
-                if str(tup[3]) == graph_traversal:
+            for tup in sorted_by_cluster:
+                if str(tup[3]) == cluster:
                     y_lin_obs.append(tup[0])
                     x_lin.append(tup[4])
 
@@ -71,8 +71,8 @@ class Fidelity:
             if orange_lin_reg ==1:
                 color = color_obs_reg_lin
             else:
-                color = traversal_colors[graph_traversal]
-            plt.plot(x_lin, y_pred_gt, color=color, label=graph_traversal)
+                color = traversal_colors[cluster]
+            plt.plot(x_lin, y_pred_gt, color=color, label=cluster)
             plt.scatter(x_lin, y_pred_gt, color=color)
 
         # Plot observations
@@ -93,7 +93,7 @@ class Fidelity:
             Line2D([0], [0], color=color_pred_progs, linestyle='--', marker='o', markersize=5, label=label + " Programme"),
             Line2D([0], [0], color=color_pred_teams, linestyle='--', marker='o', markersize=5, label=label + " Teams"),
         ] + [Line2D([0], [0], color=color_obs_reg_lin if orange_lin_reg == 1 else traversal_colors[gt], 
-                linestyle='-', marker='o', markersize=5, label=gt) for gt in l_gt]
+                linestyle='-', marker='o', markersize=5, label=gt) for gt in set_clusters]
 
         plt.xlabel("Design Points", fontweight='bold')
         plt.ylabel("Time in ns", fontweight='bold')

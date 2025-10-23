@@ -49,6 +49,16 @@ void PendulumExecutionEnvironment::setVelocity(double newValue) {
     this->modifiedState[1] = newValue * COEFF_DYNAMIC_OPPENING;
 }
 
+
+void PendulumExecutionEnvironment::setThird(double newValue) {
+    this->modifiedState[2] = newValue;
+}
+
+void PendulumExecutionEnvironment::setForth(double newValue) {
+    this->modifiedState[3] = newValue;
+}
+
+
 double PendulumExecutionEnvironment::getAngle() const {
     return this->currentState[0];
 }
@@ -63,9 +73,11 @@ void PendulumExecutionEnvironment::reset(size_t seed) {
     setVelocity(generateRandDouble(-1.0, 1.0));
 }
 
-void PendulumExecutionEnvironment::reset(double initalAngle, double initialVelocity){
+void PendulumExecutionEnvironment::reset(double initalAngle, double initialVelocity, double thirdValue, double forthValue){
     this->setAngle(initalAngle);
     this->setVelocity(initialVelocity);
+    this->setThird(thirdValue);
+    this->setForth(forthValue);
 }
 
 double PendulumExecutionEnvironment::getActionFromID(const uint64_t &actionID) {

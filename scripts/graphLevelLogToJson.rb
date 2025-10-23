@@ -10,7 +10,7 @@ def graphLevelLogToJson(logPath, jsonPath, input_seed = nil)
   integerRegex = /-?\d+/
   textRegex = /[a-zA-Z]+/
   dataLine = /(#{integerRegex})\t(#{floatRegex})\t(#{floatRegex})/
-  paramLine = /dataTimeUnit : (#{textRegex})\tdataTimerMultiplier : (#{floatRegex})\tStartAngle : (#{floatRegex})\tStartVelocity : (#{floatRegex})/
+  paramLine = /dataTimeUnit : (#{textRegex})\tdataTimerMultiplier : (#{floatRegex})\tStartAngle : (#{floatRegex})\tStartVelocity : (#{floatRegex}|nan|inf)/
   headerLine = /Step\tCurrent\tPower/
   executionTimingLine = /\=\=\= T_(#{textRegex}) :\s+(#{floatRegex})\s+(#{textRegex})/
   cyclesLine = /\=\=\= C_(#{textRegex}) :\s+(#{floatRegex})\s*((#{textRegex})|%)/
@@ -33,7 +33,16 @@ def graphLevelLogToJson(logPath, jsonPath, input_seed = nil)
           current_sample["dataTimeUnit"] = $1
           current_sample["dataTimeMultiplier"] = $2.to_f
           current_sample["startAngle"] = $3.to_f
-          current_sample["startVelocity"] = $4.to_f
+          #current_sample["startVelocity"] == "nan" ? "nan" : $4.to_f
+          current_sample["startVelocity"] = 
+            case $4
+            when "nan"
+              "nan"
+            when "inf"
+              Float::INFINITY # Replace "inf" with Float::INFINITY
+            else
+              $4.to_f # Convert to a float for other cases
+            end
         end
       when dataLine
         if current_sample
@@ -69,7 +78,7 @@ def graphLevelLogToJson(logPath, jsonPath, input_seed = nil)
     end
   end
 
-  puts "jsonHash[\"samples\"].size: #{jsonHash["samples"].size}"
+  # puts "jsonHash[\"samples\"].size: #{jsonHash["samples"].size}"
   calculate_averages_and_summary(jsonHash, nbSamples, nbActions)
 
   # for debug purpose

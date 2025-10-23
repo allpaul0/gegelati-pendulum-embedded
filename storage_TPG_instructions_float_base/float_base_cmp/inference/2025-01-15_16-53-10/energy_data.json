@@ -1,0 +1,252 @@
+{
+  "1365180540": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6685,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3713,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "1350490027": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6685,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3875,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "783368690": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6329,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3576,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "1957747793": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6685,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.358,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "1303455736": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6686,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3746,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "719885386": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6685,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3784,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "1102520059": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6685,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3926,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "1726956429": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6329,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3761,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "1540383426": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6329,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3707,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "1681692777": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6329,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3653,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "1714636915": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6329,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3686,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "304089172": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6685,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3548,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "1649760492": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6686,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3572,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "521595368": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6329,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3799,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "846930886": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6686,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3655,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "424238335": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6329,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3741,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "294702567": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6329,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3732,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "1189641421": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6685,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3833,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "35005211": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6685,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3949,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "2044897763": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6329,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3697,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "596516649": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6685,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.356,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "1967513926": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6685,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3702,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "1804289383": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6685,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3592,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "1025202362": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6685,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3802,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  },
+  "336465782": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 3.6686,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.3734,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  }
+}

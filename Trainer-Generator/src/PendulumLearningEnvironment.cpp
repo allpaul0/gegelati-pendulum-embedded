@@ -41,7 +41,7 @@ std::vector<std::reference_wrapper<const Data::DataHandler>> PendulumLearningEnv
 	return result;
 }
 
-void PendulumLearningEnvironment::reset(size_t seed, Learn::LearningMode mode)
+void PendulumLearningEnvironment::reset(size_t seed, Learn::LearningMode mode, uint16_t iterationNumber, uint64_t generationNumber)
 {
 	// Create seed from seed and mode
 	size_t hash_seed = Data::Hash<size_t>()(seed) ^ Data::Hash<Learn::LearningMode>()(mode);
@@ -56,13 +56,14 @@ void PendulumLearningEnvironment::reset(size_t seed, Learn::LearningMode mode)
 	this->totalReward = 0.0;
 }
 
-double PendulumLearningEnvironment::getActionFromID(const uint64_t& actionID)
+double PendulumLearningEnvironment::getActionFromID(const double& actionID)
 {
-	double result = (actionID == 0) ? 0.0 : this->availableActions.at((actionID - 1) % availableActions.size());
-	return (actionID <= availableActions.size()) ? result : -result;
+    uint64_t idx = static_cast<uint64_t>(actionID);
+    double result = (idx == 0) ? 0.0 : this->availableActions.at((idx - 1) % availableActions.size());
+    return (idx <= availableActions.size()) ? result : -result;
 }
 
-void PendulumLearningEnvironment::doAction(uint64_t actionID)
+void PendulumLearningEnvironment::doAction(double actionID)
 {
 	// Get the action
 	double currentAction = getActionFromID(actionID);

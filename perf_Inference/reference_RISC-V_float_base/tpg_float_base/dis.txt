@@ -1,0 +1,1221 @@
+
+a.out:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+0000000000001000 <_init>:
+    1000:	f3 0f 1e fa          	endbr64
+    1004:	48 83 ec 08          	sub    $0x8,%rsp
+    1008:	48 8b 05 d9 4f 00 00 	mov    0x4fd9(%rip),%rax        # 5fe8 <__gmon_start__@Base>
+    100f:	48 85 c0             	test   %rax,%rax
+    1012:	74 02                	je     1016 <_init+0x16>
+    1014:	ff d0                	call   *%rax
+    1016:	48 83 c4 08          	add    $0x8,%rsp
+    101a:	c3                   	ret
+
+Disassembly of section .plt:
+
+0000000000001020 <.plt>:
+    1020:	ff 35 92 4f 00 00    	push   0x4f92(%rip)        # 5fb8 <_GLOBAL_OFFSET_TABLE_+0x8>
+    1026:	ff 25 94 4f 00 00    	jmp    *0x4f94(%rip)        # 5fc0 <_GLOBAL_OFFSET_TABLE_+0x10>
+    102c:	0f 1f 40 00          	nopl   0x0(%rax)
+    1030:	f3 0f 1e fa          	endbr64
+    1034:	68 00 00 00 00       	push   $0x0
+    1039:	e9 e2 ff ff ff       	jmp    1020 <_init+0x20>
+    103e:	66 90                	xchg   %ax,%ax
+    1040:	f3 0f 1e fa          	endbr64
+    1044:	68 01 00 00 00       	push   $0x1
+    1049:	e9 d2 ff ff ff       	jmp    1020 <_init+0x20>
+    104e:	66 90                	xchg   %ax,%ax
+
+Disassembly of section .plt.got:
+
+0000000000001050 <__cxa_finalize@plt>:
+    1050:	f3 0f 1e fa          	endbr64
+    1054:	ff 25 9e 4f 00 00    	jmp    *0x4f9e(%rip)        # 5ff8 <__cxa_finalize@GLIBC_2.2.5>
+    105a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+Disassembly of section .plt.sec:
+
+0000000000001060 <__stack_chk_fail@plt>:
+    1060:	f3 0f 1e fa          	endbr64
+    1064:	ff 25 5e 4f 00 00    	jmp    *0x4f5e(%rip)        # 5fc8 <__stack_chk_fail@GLIBC_2.4>
+    106a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000001070 <__printf_chk@plt>:
+    1070:	f3 0f 1e fa          	endbr64
+    1074:	ff 25 56 4f 00 00    	jmp    *0x4f56(%rip)        # 5fd0 <__printf_chk@GLIBC_2.3.4>
+    107a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+Disassembly of section .text:
+
+0000000000001080 <main>:
+    1080:	f3 0f 1e fa          	endbr64
+    1084:	41 55                	push   %r13
+    1086:	45 31 ed             	xor    %r13d,%r13d
+    1089:	41 54                	push   %r12
+    108b:	55                   	push   %rbp
+    108c:	48 8d 2d 8d 1f 00 00 	lea    0x1f8d(%rip),%rbp        # 3020 <_ZL10velocities>
+    1093:	53                   	push   %rbx
+    1094:	48 8d 1d a5 25 00 00 	lea    0x25a5(%rip),%rbx        # 3640 <_ZL6angles>
+    109b:	4c 8d a3 18 06 00 00 	lea    0x618(%rbx),%r12
+    10a2:	48 83 ec 18          	sub    $0x18,%rsp
+    10a6:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+    10ad:	00 00 
+    10af:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    10b4:	48 89 e0             	mov    %rsp,%rax
+    10b7:	48 89 05 5a 4f 00 00 	mov    %rax,0x4f5a(%rip)        # 6018 <env>
+    10be:	eb 07                	jmp    10c7 <main+0x47>
+    10c0:	48 8b 05 51 4f 00 00 	mov    0x4f51(%rip),%rax        # 6018 <env>
+    10c7:	f2 0f 10 03          	movsd  (%rbx),%xmm0
+    10cb:	48 83 c3 08          	add    $0x8,%rbx
+    10cf:	48 83 c5 08          	add    $0x8,%rbp
+    10d3:	66 0f 16 45 f8       	movhpd -0x8(%rbp),%xmm0
+    10d8:	66 0f 5a c0          	cvtpd2ps %xmm0,%xmm0
+    10dc:	0f 13 00             	movlps %xmm0,(%rax)
+    10df:	e8 ac 01 00 00       	call   1290 <_Z12inferenceTPGv>
+    10e4:	41 01 c5             	add    %eax,%r13d
+    10e7:	4c 39 e3             	cmp    %r12,%rbx
+    10ea:	75 d4                	jne    10c0 <main+0x40>
+    10ec:	31 c0                	xor    %eax,%eax
+    10ee:	44 89 ea             	mov    %r13d,%edx
+    10f1:	bf 02 00 00 00       	mov    $0x2,%edi
+    10f6:	48 8d 35 0f 1f 00 00 	lea    0x1f0f(%rip),%rsi        # 300c <_IO_stdin_used+0xc>
+    10fd:	e8 6e ff ff ff       	call   1070 <__printf_chk@plt>
+    1102:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    1107:	64 48 2b 04 25 28 00 	sub    %fs:0x28,%rax
+    110e:	00 00 
+    1110:	75 0d                	jne    111f <main+0x9f>
+    1112:	48 83 c4 18          	add    $0x18,%rsp
+    1116:	31 c0                	xor    %eax,%eax
+    1118:	5b                   	pop    %rbx
+    1119:	5d                   	pop    %rbp
+    111a:	41 5c                	pop    %r12
+    111c:	41 5d                	pop    %r13
+    111e:	c3                   	ret
+    111f:	e8 3c ff ff ff       	call   1060 <__stack_chk_fail@plt>
+    1124:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    112b:	00 00 00 
+    112e:	66 90                	xchg   %ax,%ax
+
+0000000000001130 <_start>:
+    1130:	f3 0f 1e fa          	endbr64
+    1134:	31 ed                	xor    %ebp,%ebp
+    1136:	49 89 d1             	mov    %rdx,%r9
+    1139:	5e                   	pop    %rsi
+    113a:	48 89 e2             	mov    %rsp,%rdx
+    113d:	48 83 e4 f0          	and    $0xfffffffffffffff0,%rsp
+    1141:	50                   	push   %rax
+    1142:	54                   	push   %rsp
+    1143:	45 31 c0             	xor    %r8d,%r8d
+    1146:	31 c9                	xor    %ecx,%ecx
+    1148:	48 8d 3d 31 ff ff ff 	lea    -0xcf(%rip),%rdi        # 1080 <main>
+    114f:	ff 15 83 4e 00 00    	call   *0x4e83(%rip)        # 5fd8 <__libc_start_main@GLIBC_2.34>
+    1155:	f4                   	hlt
+    1156:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    115d:	00 00 00 
+
+0000000000001160 <deregister_tm_clones>:
+    1160:	48 8d 3d a9 4e 00 00 	lea    0x4ea9(%rip),%rdi        # 6010 <__TMC_END__>
+    1167:	48 8d 05 a2 4e 00 00 	lea    0x4ea2(%rip),%rax        # 6010 <__TMC_END__>
+    116e:	48 39 f8             	cmp    %rdi,%rax
+    1171:	74 15                	je     1188 <deregister_tm_clones+0x28>
+    1173:	48 8b 05 66 4e 00 00 	mov    0x4e66(%rip),%rax        # 5fe0 <_ITM_deregisterTMCloneTable@Base>
+    117a:	48 85 c0             	test   %rax,%rax
+    117d:	74 09                	je     1188 <deregister_tm_clones+0x28>
+    117f:	ff e0                	jmp    *%rax
+    1181:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    1188:	c3                   	ret
+    1189:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000001190 <register_tm_clones>:
+    1190:	48 8d 3d 79 4e 00 00 	lea    0x4e79(%rip),%rdi        # 6010 <__TMC_END__>
+    1197:	48 8d 35 72 4e 00 00 	lea    0x4e72(%rip),%rsi        # 6010 <__TMC_END__>
+    119e:	48 29 fe             	sub    %rdi,%rsi
+    11a1:	48 89 f0             	mov    %rsi,%rax
+    11a4:	48 c1 ee 3f          	shr    $0x3f,%rsi
+    11a8:	48 c1 f8 03          	sar    $0x3,%rax
+    11ac:	48 01 c6             	add    %rax,%rsi
+    11af:	48 d1 fe             	sar    $1,%rsi
+    11b2:	74 14                	je     11c8 <register_tm_clones+0x38>
+    11b4:	48 8b 05 35 4e 00 00 	mov    0x4e35(%rip),%rax        # 5ff0 <_ITM_registerTMCloneTable@Base>
+    11bb:	48 85 c0             	test   %rax,%rax
+    11be:	74 08                	je     11c8 <register_tm_clones+0x38>
+    11c0:	ff e0                	jmp    *%rax
+    11c2:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    11c8:	c3                   	ret
+    11c9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+00000000000011d0 <__do_global_dtors_aux>:
+    11d0:	f3 0f 1e fa          	endbr64
+    11d4:	80 3d 35 4e 00 00 00 	cmpb   $0x0,0x4e35(%rip)        # 6010 <__TMC_END__>
+    11db:	75 2b                	jne    1208 <__do_global_dtors_aux+0x38>
+    11dd:	55                   	push   %rbp
+    11de:	48 83 3d 12 4e 00 00 	cmpq   $0x0,0x4e12(%rip)        # 5ff8 <__cxa_finalize@GLIBC_2.2.5>
+    11e5:	00 
+    11e6:	48 89 e5             	mov    %rsp,%rbp
+    11e9:	74 0c                	je     11f7 <__do_global_dtors_aux+0x27>
+    11eb:	48 8b 3d 16 4e 00 00 	mov    0x4e16(%rip),%rdi        # 6008 <__dso_handle>
+    11f2:	e8 59 fe ff ff       	call   1050 <__cxa_finalize@plt>
+    11f7:	e8 64 ff ff ff       	call   1160 <deregister_tm_clones>
+    11fc:	c6 05 0d 4e 00 00 01 	movb   $0x1,0x4e0d(%rip)        # 6010 <__TMC_END__>
+    1203:	5d                   	pop    %rbp
+    1204:	c3                   	ret
+    1205:	0f 1f 00             	nopl   (%rax)
+    1208:	c3                   	ret
+    1209:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000001210 <frame_dummy>:
+    1210:	f3 0f 1e fa          	endbr64
+    1214:	e9 77 ff ff ff       	jmp    1190 <register_tm_clones>
+    1219:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000001220 <_Z11bestProgramPfi>:
+    1220:	f3 0f 1e fa          	endbr64
+    1224:	f3 0f 10 0f          	movss  (%rdi),%xmm1
+    1228:	8b 15 d6 1d 00 00    	mov    0x1dd6(%rip),%edx        # 3004 <_IO_stdin_used+0x4>
+    122e:	0f 2e c9             	ucomiss %xmm1,%xmm1
+    1231:	66 0f 7e c8          	movd   %xmm1,%eax
+    1235:	0f 4a c2             	cmovp  %edx,%eax
+    1238:	66 0f 6e c8          	movd   %eax,%xmm1
+    123c:	83 fe 01             	cmp    $0x1,%esi
+    123f:	7e 3f                	jle    1280 <_Z11bestProgramPfi+0x60>
+    1241:	89 f6                	mov    %esi,%esi
+    1243:	b8 01 00 00 00       	mov    $0x1,%eax
+    1248:	31 c9                	xor    %ecx,%ecx
+    124a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    1250:	f3 0f 10 04 87       	movss  (%rdi,%rax,4),%xmm0
+    1255:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    1258:	66 41 0f 7e c0       	movd   %xmm0,%r8d
+    125d:	44 0f 4a c2          	cmovp  %edx,%r8d
+    1261:	66 41 0f 6e c0       	movd   %r8d,%xmm0
+    1266:	0f 2f c1             	comiss %xmm1,%xmm0
+    1269:	72 05                	jb     1270 <_Z11bestProgramPfi+0x50>
+    126b:	89 c1                	mov    %eax,%ecx
+    126d:	0f 28 c8             	movaps %xmm0,%xmm1
+    1270:	48 83 c0 01          	add    $0x1,%rax
+    1274:	48 39 c6             	cmp    %rax,%rsi
+    1277:	75 d7                	jne    1250 <_Z11bestProgramPfi+0x30>
+    1279:	89 c8                	mov    %ecx,%eax
+    127b:	c3                   	ret
+    127c:	0f 1f 40 00          	nopl   0x0(%rax)
+    1280:	31 c9                	xor    %ecx,%ecx
+    1282:	89 c8                	mov    %ecx,%eax
+    1284:	c3                   	ret
+    1285:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    128c:	00 00 00 00 
+
+0000000000001290 <_Z12inferenceTPGv>:
+    1290:	f3 0f 1e fa          	endbr64
+    1294:	55                   	push   %rbp
+    1295:	53                   	push   %rbx
+    1296:	48 8d 1d bb 29 00 00 	lea    0x29bb(%rip),%rbx        # 3c58 <_ZL6angles+0x618>
+    129d:	48 83 ec 38          	sub    $0x38,%rsp
+    12a1:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+    12a8:	00 00 
+    12aa:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    12af:	b8 12 00 00 00       	mov    $0x12,%eax
+    12b4:	8d 50 f5             	lea    -0xb(%rax),%edx
+    12b7:	83 e2 fd             	and    $0xfffffffd,%edx
+    12ba:	74 14                	je     12d0 <_Z12inferenceTPGv+0x40>
+    12bc:	89 c1                	mov    %eax,%ecx
+    12be:	83 f8 1b             	cmp    $0x1b,%eax
+    12c1:	77 fb                	ja     12be <_Z12inferenceTPGv+0x2e>
+    12c3:	48 63 14 8b          	movslq (%rbx,%rcx,4),%rdx
+    12c7:	48 01 da             	add    %rbx,%rdx
+    12ca:	3e ff e2             	notrack jmp *%rdx
+    12cd:	0f 1f 00             	nopl   (%rax)
+    12d0:	e8 4b 0d 00 00       	call   2020 <_Z3P24v>
+    12d5:	b8 07 00 00 00       	mov    $0x7,%eax
+    12da:	eb e0                	jmp    12bc <_Z12inferenceTPGv+0x2c>
+    12dc:	0f 1f 40 00          	nopl   0x0(%rax)
+    12e0:	b8 0e 00 00 00       	mov    $0xe,%eax
+    12e5:	0f 1f 00             	nopl   (%rax)
+    12e8:	48 8b 54 24 28       	mov    0x28(%rsp),%rdx
+    12ed:	64 48 2b 14 25 28 00 	sub    %fs:0x28,%rdx
+    12f4:	00 00 
+    12f6:	0f 85 c8 09 00 00    	jne    1cc4 <_Z12inferenceTPGv+0xa34>
+    12fc:	48 83 c4 38          	add    $0x38,%rsp
+    1300:	5b                   	pop    %rbx
+    1301:	5d                   	pop    %rbp
+    1302:	c3                   	ret
+    1303:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+    1308:	48 8b 05 b9 29 00 00 	mov    0x29b9(%rip),%rax        # 3cc8 <_ZL6angles+0x688>
+    130f:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    1314:	e8 b7 09 00 00       	call   1cd0 <_Z2P0v>
+    1319:	f3 0f 11 44 24 04    	movss  %xmm0,0x4(%rsp)
+    131f:	e8 cc 09 00 00       	call   1cf0 <_Z2P1v>
+    1324:	f3 0f 11 04 24       	movss  %xmm0,(%rsp)
+    1329:	e8 e2 09 00 00       	call   1d10 <_Z2P2v>
+    132e:	f3 0f 10 4c 24 04    	movss  0x4(%rsp),%xmm1
+    1334:	f3 0f 10 14 24       	movss  (%rsp),%xmm2
+    1339:	0f 2e c9             	ucomiss %xmm1,%xmm1
+    133c:	0f 8a 60 07 00 00    	jp     1aa2 <_Z12inferenceTPGv+0x812>
+    1342:	0f 2e d2             	ucomiss %xmm2,%xmm2
+    1345:	0f 8a 24 08 00 00    	jp     1b6f <_Z12inferenceTPGv+0x8df>
+    134b:	0f 2f d1             	comiss %xmm1,%xmm2
+    134e:	0f 83 5c 06 00 00    	jae    19b0 <_Z12inferenceTPGv+0x720>
+    1354:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    1357:	0f 8a cc 05 00 00    	jp     1929 <_Z12inferenceTPGv+0x699>
+    135d:	31 d2                	xor    %edx,%edx
+    135f:	0f 2f c1             	comiss %xmm1,%xmm0
+    1362:	b8 1a 00 00 00       	mov    $0x1a,%eax
+    1367:	0f 82 c8 03 00 00    	jb     1735 <_Z12inferenceTPGv+0x4a5>
+    136d:	e9 42 ff ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    1372:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    1378:	e8 b3 09 00 00       	call   1d30 <_Z2P3v>
+    137d:	b8 19 00 00 00       	mov    $0x19,%eax
+    1382:	e9 35 ff ff ff       	jmp    12bc <_Z12inferenceTPGv+0x2c>
+    1387:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+    138e:	00 00 
+    1390:	48 8b 05 39 29 00 00 	mov    0x2939(%rip),%rax        # 3cd0 <_ZL6angles+0x690>
+    1397:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    139c:	e8 af 09 00 00       	call   1d50 <_Z2P4v>
+    13a1:	f3 0f 11 44 24 04    	movss  %xmm0,0x4(%rsp)
+    13a7:	e8 c4 09 00 00       	call   1d70 <_Z2P5v>
+    13ac:	f3 0f 11 04 24       	movss  %xmm0,(%rsp)
+    13b1:	e8 ea 09 00 00       	call   1da0 <_Z2P6v>
+    13b6:	f3 0f 10 4c 24 04    	movss  0x4(%rsp),%xmm1
+    13bc:	f3 0f 10 14 24       	movss  (%rsp),%xmm2
+    13c1:	0f 2e c9             	ucomiss %xmm1,%xmm1
+    13c4:	0f 8a ac 04 00 00    	jp     1876 <_Z12inferenceTPGv+0x5e6>
+    13ca:	0f 2e d2             	ucomiss %xmm2,%xmm2
+    13cd:	0f 8a 4a 07 00 00    	jp     1b1d <_Z12inferenceTPGv+0x88d>
+    13d3:	0f 2f d1             	comiss %xmm1,%xmm2
+    13d6:	0f 83 a3 04 00 00    	jae    187f <_Z12inferenceTPGv+0x5ef>
+    13dc:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    13df:	0f 8a 29 05 00 00    	jp     190e <_Z12inferenceTPGv+0x67e>
+    13e5:	31 d2                	xor    %edx,%edx
+    13e7:	0f 2f c1             	comiss %xmm1,%xmm0
+    13ea:	b8 16 00 00 00       	mov    $0x16,%eax
+    13ef:	0f 83 bf fe ff ff    	jae    12b4 <_Z12inferenceTPGv+0x24>
+    13f5:	e9 3b 03 00 00       	jmp    1735 <_Z12inferenceTPGv+0x4a5>
+    13fa:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    1400:	e8 bb 09 00 00       	call   1dc0 <_Z2P7v>
+    1405:	b8 14 00 00 00       	mov    $0x14,%eax
+    140a:	e9 ad fe ff ff       	jmp    12bc <_Z12inferenceTPGv+0x2c>
+    140f:	90                   	nop
+    1410:	e8 eb 09 00 00       	call   1e00 <_Z2P8v>
+    1415:	66 0f 7e c5          	movd   %xmm0,%ebp
+    1419:	f3 0f 11 04 24       	movss  %xmm0,(%rsp)
+    141e:	e8 fd 09 00 00       	call   1e20 <_Z2P9v>
+    1423:	f3 0f 10 1c 24       	movss  (%rsp),%xmm3
+    1428:	f3 0f 10 15 d4 1b 00 	movss  0x1bd4(%rip),%xmm2        # 3004 <_IO_stdin_used+0x4>
+    142f:	00 
+    1430:	0f 28 c8             	movaps %xmm0,%xmm1
+    1433:	0f 2e db             	ucomiss %xmm3,%xmm3
+    1436:	f3 0f c2 c8 07       	cmpordss %xmm0,%xmm1
+    143b:	66 0f 7e d0          	movd   %xmm2,%eax
+    143f:	0f 4a e8             	cmovp  %eax,%ebp
+    1442:	0f 54 c1             	andps  %xmm1,%xmm0
+    1445:	0f 55 ca             	andnps %xmm2,%xmm1
+    1448:	0f 56 c8             	orps   %xmm0,%xmm1
+    144b:	66 0f 6e dd          	movd   %ebp,%xmm3
+    144f:	0f 2f cb             	comiss %xmm3,%xmm1
+    1452:	19 c0                	sbb    %eax,%eax
+    1454:	83 e0 12             	and    $0x12,%eax
+    1457:	83 c0 01             	add    $0x1,%eax
+    145a:	e9 5d fe ff ff       	jmp    12bc <_Z12inferenceTPGv+0x2c>
+    145f:	90                   	nop
+    1460:	e8 db 09 00 00       	call   1e40 <_Z3P10v>
+    1465:	b8 04 00 00 00       	mov    $0x4,%eax
+    146a:	e9 4d fe ff ff       	jmp    12bc <_Z12inferenceTPGv+0x2c>
+    146f:	90                   	nop
+    1470:	66 0f 6f 05 88 28 00 	movdqa 0x2888(%rip),%xmm0        # 3d00 <_ZL6angles+0x6c0>
+    1477:	00 
+    1478:	0f 29 44 24 10       	movaps %xmm0,0x10(%rsp)
+    147d:	e8 de 09 00 00       	call   1e60 <_Z3P11v>
+    1482:	f3 0f 11 44 24 0c    	movss  %xmm0,0xc(%rsp)
+    1488:	e8 03 0a 00 00       	call   1e90 <_Z3P12v>
+    148d:	f3 0f 11 44 24 08    	movss  %xmm0,0x8(%rsp)
+    1493:	e8 18 0a 00 00       	call   1eb0 <_Z3P13v>
+    1498:	f3 0f 11 44 24 04    	movss  %xmm0,0x4(%rsp)
+    149e:	e8 2d 08 00 00       	call   1cd0 <_Z2P0v>
+    14a3:	f3 0f 11 04 24       	movss  %xmm0,(%rsp)
+    14a8:	e8 33 0a 00 00       	call   1ee0 <_Z3P14v>
+    14ad:	f3 0f 10 54 24 0c    	movss  0xc(%rsp),%xmm2
+    14b3:	f3 0f 10 24 24       	movss  (%rsp),%xmm4
+    14b8:	f3 0f 10 4c 24 04    	movss  0x4(%rsp),%xmm1
+    14be:	f3 0f 10 5c 24 08    	movss  0x8(%rsp),%xmm3
+    14c4:	0f 2e d2             	ucomiss %xmm2,%xmm2
+    14c7:	0f 8a af 04 00 00    	jp     197c <_Z12inferenceTPGv+0x6ec>
+    14cd:	0f 2e db             	ucomiss %xmm3,%xmm3
+    14d0:	0f 8a df 05 00 00    	jp     1ab5 <_Z12inferenceTPGv+0x825>
+    14d6:	0f 2f da             	comiss %xmm2,%xmm3
+    14d9:	0f 83 11 05 00 00    	jae    19f0 <_Z12inferenceTPGv+0x760>
+    14df:	0f 2e c9             	ucomiss %xmm1,%xmm1
+    14e2:	0f 8a 03 07 00 00    	jp     1beb <_Z12inferenceTPGv+0x95b>
+    14e8:	0f 2f ca             	comiss %xmm2,%xmm1
+    14eb:	0f 83 ef 03 00 00    	jae    18e0 <_Z12inferenceTPGv+0x650>
+    14f1:	0f 28 ca             	movaps %xmm2,%xmm1
+    14f4:	b8 03 00 00 00       	mov    $0x3,%eax
+    14f9:	31 d2                	xor    %edx,%edx
+    14fb:	0f 2e e4             	ucomiss %xmm4,%xmm4
+    14fe:	0f 8a 5c 07 00 00    	jp     1c60 <_Z12inferenceTPGv+0x9d0>
+    1504:	0f 2f e1             	comiss %xmm1,%xmm4
+    1507:	0f 83 8b 04 00 00    	jae    1998 <_Z12inferenceTPGv+0x708>
+    150d:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    1510:	0f 8a 9e fd ff ff    	jp     12b4 <_Z12inferenceTPGv+0x24>
+    1516:	0f 2f c1             	comiss %xmm1,%xmm0
+    1519:	b8 02 00 00 00       	mov    $0x2,%eax
+    151e:	0f 82 11 02 00 00    	jb     1735 <_Z12inferenceTPGv+0x4a5>
+    1524:	e9 8b fd ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    1529:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    1530:	e8 cb 09 00 00       	call   1f00 <_Z3P15v>
+    1535:	66 0f 7e c5          	movd   %xmm0,%ebp
+    1539:	f3 0f 11 04 24       	movss  %xmm0,(%rsp)
+    153e:	e8 dd 09 00 00       	call   1f20 <_Z3P16v>
+    1543:	f3 0f 10 1c 24       	movss  (%rsp),%xmm3
+    1548:	f3 0f 10 15 b4 1a 00 	movss  0x1ab4(%rip),%xmm2        # 3004 <_IO_stdin_used+0x4>
+    154f:	00 
+    1550:	0f 28 c8             	movaps %xmm0,%xmm1
+    1553:	0f 2e db             	ucomiss %xmm3,%xmm3
+    1556:	f3 0f c2 c8 07       	cmpordss %xmm0,%xmm1
+    155b:	66 0f 7e d0          	movd   %xmm2,%eax
+    155f:	0f 4a e8             	cmovp  %eax,%ebp
+    1562:	0f 54 c1             	andps  %xmm1,%xmm0
+    1565:	0f 55 ca             	andnps %xmm2,%xmm1
+    1568:	31 c0                	xor    %eax,%eax
+    156a:	0f 56 c8             	orps   %xmm0,%xmm1
+    156d:	66 0f 6e dd          	movd   %ebp,%xmm3
+    1571:	0f 2f cb             	comiss %xmm3,%xmm1
+    1574:	0f 93 c0             	setae  %al
+    1577:	01 c0                	add    %eax,%eax
+    1579:	e9 3e fd ff ff       	jmp    12bc <_Z12inferenceTPGv+0x2c>
+    157e:	66 90                	xchg   %ax,%ax
+    1580:	48 8b 05 51 27 00 00 	mov    0x2751(%rip),%rax        # 3cd8 <_ZL6angles+0x698>
+    1587:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    158c:	e8 af 09 00 00       	call   1f40 <_Z3P17v>
+    1591:	f3 0f 11 44 24 04    	movss  %xmm0,0x4(%rsp)
+    1597:	e8 c4 09 00 00       	call   1f60 <_Z3P18v>
+    159c:	f3 0f 11 04 24       	movss  %xmm0,(%rsp)
+    15a1:	e8 da 09 00 00       	call   1f80 <_Z3P19v>
+    15a6:	f3 0f 10 4c 24 04    	movss  0x4(%rsp),%xmm1
+    15ac:	f3 0f 10 14 24       	movss  (%rsp),%xmm2
+    15b1:	0f 2e c9             	ucomiss %xmm1,%xmm1
+    15b4:	0f 8a c2 04 00 00    	jp     1a7c <_Z12inferenceTPGv+0x7ec>
+    15ba:	0f 2e d2             	ucomiss %xmm2,%xmm2
+    15bd:	0f 8a 31 05 00 00    	jp     1af4 <_Z12inferenceTPGv+0x864>
+    15c3:	0f 2f d1             	comiss %xmm1,%xmm2
+    15c6:	0f 83 cc 02 00 00    	jae    1898 <_Z12inferenceTPGv+0x608>
+    15cc:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    15cf:	0f 8a 4d 03 00 00    	jp     1922 <_Z12inferenceTPGv+0x692>
+    15d5:	31 d2                	xor    %edx,%edx
+    15d7:	e9 cd 02 00 00       	jmp    18a9 <_Z12inferenceTPGv+0x619>
+    15dc:	0f 1f 40 00          	nopl   0x0(%rax)
+    15e0:	48 8b 05 f9 26 00 00 	mov    0x26f9(%rip),%rax        # 3ce0 <_ZL6angles+0x6a0>
+    15e7:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    15ec:	e8 af 09 00 00       	call   1fa0 <_Z3P20v>
+    15f1:	f3 0f 11 44 24 04    	movss  %xmm0,0x4(%rsp)
+    15f7:	e8 c4 09 00 00       	call   1fc0 <_Z3P21v>
+    15fc:	f3 0f 11 04 24       	movss  %xmm0,(%rsp)
+    1601:	e8 da 09 00 00       	call   1fe0 <_Z3P22v>
+    1606:	f3 0f 10 4c 24 04    	movss  0x4(%rsp),%xmm1
+    160c:	f3 0f 10 14 24       	movss  (%rsp),%xmm2
+    1611:	0f 2e c9             	ucomiss %xmm1,%xmm1
+    1614:	0f 8a 75 04 00 00    	jp     1a8f <_Z12inferenceTPGv+0x7ff>
+    161a:	0f 2e d2             	ucomiss %xmm2,%xmm2
+    161d:	0f 8a 23 05 00 00    	jp     1b46 <_Z12inferenceTPGv+0x8b6>
+    1623:	0f 2f d1             	comiss %xmm1,%xmm2
+    1626:	0f 83 94 02 00 00    	jae    18c0 <_Z12inferenceTPGv+0x630>
+    162c:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    162f:	0f 8a e3 02 00 00    	jp     1918 <_Z12inferenceTPGv+0x688>
+    1635:	31 d2                	xor    %edx,%edx
+    1637:	e9 91 02 00 00       	jmp    18cd <_Z12inferenceTPGv+0x63d>
+    163c:	0f 1f 40 00          	nopl   0x0(%rax)
+    1640:	e8 bb 09 00 00       	call   2000 <_Z3P23v>
+    1645:	b8 09 00 00 00       	mov    $0x9,%eax
+    164a:	e9 6d fc ff ff       	jmp    12bc <_Z12inferenceTPGv+0x2c>
+    164f:	90                   	nop
+    1650:	e8 ab 0b 00 00       	call   2200 <_Z3P36v>
+    1655:	b8 11 00 00 00       	mov    $0x11,%eax
+    165a:	e9 5d fc ff ff       	jmp    12bc <_Z12inferenceTPGv+0x2c>
+    165f:	90                   	nop
+    1660:	b8 01 00 00 00       	mov    $0x1,%eax
+    1665:	e9 7e fc ff ff       	jmp    12e8 <_Z12inferenceTPGv+0x58>
+    166a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    1670:	b8 05 00 00 00       	mov    $0x5,%eax
+    1675:	e9 6e fc ff ff       	jmp    12e8 <_Z12inferenceTPGv+0x58>
+    167a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    1680:	b8 06 00 00 00       	mov    $0x6,%eax
+    1685:	e9 5e fc ff ff       	jmp    12e8 <_Z12inferenceTPGv+0x58>
+    168a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    1690:	b8 0c 00 00 00       	mov    $0xc,%eax
+    1695:	e9 4e fc ff ff       	jmp    12e8 <_Z12inferenceTPGv+0x58>
+    169a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    16a0:	b8 08 00 00 00       	mov    $0x8,%eax
+    16a5:	e9 3e fc ff ff       	jmp    12e8 <_Z12inferenceTPGv+0x58>
+    16aa:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    16b0:	b8 03 00 00 00       	mov    $0x3,%eax
+    16b5:	e9 2e fc ff ff       	jmp    12e8 <_Z12inferenceTPGv+0x58>
+    16ba:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    16c0:	b8 07 00 00 00       	mov    $0x7,%eax
+    16c5:	e9 1e fc ff ff       	jmp    12e8 <_Z12inferenceTPGv+0x58>
+    16ca:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    16d0:	48 8b 05 11 26 00 00 	mov    0x2611(%rip),%rax        # 3ce8 <_ZL6angles+0x6a8>
+    16d7:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    16dc:	e8 8f 09 00 00       	call   2070 <_Z3P26v>
+    16e1:	f3 0f 11 44 24 04    	movss  %xmm0,0x4(%rsp)
+    16e7:	e8 a4 09 00 00       	call   2090 <_Z3P27v>
+    16ec:	f3 0f 11 04 24       	movss  %xmm0,(%rsp)
+    16f1:	e8 ea 09 00 00       	call   20e0 <_Z3P28v>
+    16f6:	f3 0f 10 4c 24 04    	movss  0x4(%rsp),%xmm1
+    16fc:	f3 0f 10 14 24       	movss  (%rsp),%xmm2
+    1701:	0f 2e c9             	ucomiss %xmm1,%xmm1
+    1704:	0f 8a 47 03 00 00    	jp     1a51 <_Z12inferenceTPGv+0x7c1>
+    170a:	0f 2e d2             	ucomiss %xmm2,%xmm2
+    170d:	0f 8a b8 03 00 00    	jp     1acb <_Z12inferenceTPGv+0x83b>
+    1713:	0f 2f d1             	comiss %xmm1,%xmm2
+    1716:	0f 83 44 01 00 00    	jae    1860 <_Z12inferenceTPGv+0x5d0>
+    171c:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    171f:	0f 8a 0e 02 00 00    	jp     1933 <_Z12inferenceTPGv+0x6a3>
+    1725:	31 d2                	xor    %edx,%edx
+    1727:	0f 2f c1             	comiss %xmm1,%xmm0
+    172a:	b8 06 00 00 00       	mov    $0x6,%eax
+    172f:	0f 83 7f fb ff ff    	jae    12b4 <_Z12inferenceTPGv+0x24>
+    1735:	8b 44 94 10          	mov    0x10(%rsp,%rdx,4),%eax
+    1739:	e9 76 fb ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    173e:	66 90                	xchg   %ax,%ax
+    1740:	48 8b 05 a9 25 00 00 	mov    0x25a9(%rip),%rax        # 3cf0 <_ZL6angles+0x6b0>
+    1747:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    174c:	e8 af 09 00 00       	call   2100 <_Z3P29v>
+    1751:	f3 0f 11 44 24 04    	movss  %xmm0,0x4(%rsp)
+    1757:	e8 c4 09 00 00       	call   2120 <_Z3P30v>
+    175c:	f3 0f 11 04 24       	movss  %xmm0,(%rsp)
+    1761:	e8 7a 09 00 00       	call   20e0 <_Z3P28v>
+    1766:	f3 0f 10 4c 24 04    	movss  0x4(%rsp),%xmm1
+    176c:	f3 0f 10 14 24       	movss  (%rsp),%xmm2
+    1771:	0f 2e c9             	ucomiss %xmm1,%xmm1
+    1774:	0f 8a d7 02 00 00    	jp     1a51 <_Z12inferenceTPGv+0x7c1>
+    177a:	0f 2e d2             	ucomiss %xmm2,%xmm2
+    177d:	0f 8a 15 04 00 00    	jp     1b98 <_Z12inferenceTPGv+0x908>
+    1783:	0f 2f d1             	comiss %xmm1,%xmm2
+    1786:	0f 83 d4 00 00 00    	jae    1860 <_Z12inferenceTPGv+0x5d0>
+    178c:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    178f:	7b 94                	jnp    1725 <_Z12inferenceTPGv+0x495>
+    1791:	b8 0d 00 00 00       	mov    $0xd,%eax
+    1796:	e9 19 fb ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    179b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+    17a0:	e8 ab 08 00 00       	call   2050 <_Z3P25v>
+    17a5:	b8 06 00 00 00       	mov    $0x6,%eax
+    17aa:	e9 0d fb ff ff       	jmp    12bc <_Z12inferenceTPGv+0x2c>
+    17af:	90                   	nop
+    17b0:	48 8b 05 41 25 00 00 	mov    0x2541(%rip),%rax        # 3cf8 <_ZL6angles+0x6b8>
+    17b7:	c7 44 24 18 0e 00 00 	movl   $0xe,0x18(%rsp)
+    17be:	00 
+    17bf:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    17c4:	e8 77 09 00 00       	call   2140 <_Z3P31v>
+    17c9:	f3 0f 11 44 24 08    	movss  %xmm0,0x8(%rsp)
+    17cf:	e8 ac 09 00 00       	call   2180 <_Z3P32v>
+    17d4:	f3 0f 11 44 24 04    	movss  %xmm0,0x4(%rsp)
+    17da:	e8 c1 09 00 00       	call   21a0 <_Z3P33v>
+    17df:	f3 0f 11 04 24       	movss  %xmm0,(%rsp)
+    17e4:	e8 d7 09 00 00       	call   21c0 <_Z3P34v>
+    17e9:	f3 0f 10 4c 24 08    	movss  0x8(%rsp),%xmm1
+    17ef:	f3 0f 10 1c 24       	movss  (%rsp),%xmm3
+    17f4:	f3 0f 10 54 24 04    	movss  0x4(%rsp),%xmm2
+    17fa:	0f 2e c9             	ucomiss %xmm1,%xmm1
+    17fd:	0f 8a 61 02 00 00    	jp     1a64 <_Z12inferenceTPGv+0x7d4>
+    1803:	0f 2e d2             	ucomiss %xmm2,%xmm2
+    1806:	0f 8a c9 03 00 00    	jp     1bd5 <_Z12inferenceTPGv+0x945>
+    180c:	0f 2f d1             	comiss %xmm1,%xmm2
+    180f:	0f 83 bb 01 00 00    	jae    19d0 <_Z12inferenceTPGv+0x740>
+    1815:	0f 2e db             	ucomiss %xmm3,%xmm3
+    1818:	0f 8a e5 03 00 00    	jp     1c03 <_Z12inferenceTPGv+0x973>
+    181e:	31 d2                	xor    %edx,%edx
+    1820:	0f 2f d9             	comiss %xmm1,%xmm3
+    1823:	0f 83 cf 00 00 00    	jae    18f8 <_Z12inferenceTPGv+0x668>
+    1829:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    182c:	0f 8b b5 fb ff ff    	jnp    13e7 <_Z12inferenceTPGv+0x157>
+    1832:	b8 0f 00 00 00       	mov    $0xf,%eax
+    1837:	e9 78 fa ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    183c:	0f 1f 40 00          	nopl   0x0(%rax)
+    1840:	e8 9b 09 00 00       	call   21e0 <_Z3P35v>
+    1845:	b8 10 00 00 00       	mov    $0x10,%eax
+    184a:	e9 6d fa ff ff       	jmp    12bc <_Z12inferenceTPGv+0x2c>
+    184f:	90                   	nop
+    1850:	31 c0                	xor    %eax,%eax
+    1852:	e9 91 fa ff ff       	jmp    12e8 <_Z12inferenceTPGv+0x58>
+    1857:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+    185e:	00 00 
+    1860:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    1863:	0f 8a 57 03 00 00    	jp     1bc0 <_Z12inferenceTPGv+0x930>
+    1869:	ba 01 00 00 00       	mov    $0x1,%edx
+    186e:	0f 28 ca             	movaps %xmm2,%xmm1
+    1871:	e9 b1 fe ff ff       	jmp    1727 <_Z12inferenceTPGv+0x497>
+    1876:	0f 2e d2             	ucomiss %xmm2,%xmm2
+    1879:	0f 8a f3 01 00 00    	jp     1a72 <_Z12inferenceTPGv+0x7e2>
+    187f:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    1882:	0f 8a df 00 00 00    	jp     1967 <_Z12inferenceTPGv+0x6d7>
+    1888:	ba 01 00 00 00       	mov    $0x1,%edx
+    188d:	0f 28 ca             	movaps %xmm2,%xmm1
+    1890:	e9 52 fb ff ff       	jmp    13e7 <_Z12inferenceTPGv+0x157>
+    1895:	0f 1f 00             	nopl   (%rax)
+    1898:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    189b:	0f 8a b1 00 00 00    	jp     1952 <_Z12inferenceTPGv+0x6c2>
+    18a1:	ba 01 00 00 00       	mov    $0x1,%edx
+    18a6:	0f 28 ca             	movaps %xmm2,%xmm1
+    18a9:	0f 2f c1             	comiss %xmm1,%xmm0
+    18ac:	b8 15 00 00 00       	mov    $0x15,%eax
+    18b1:	0f 82 7e fe ff ff    	jb     1735 <_Z12inferenceTPGv+0x4a5>
+    18b7:	e9 f8 f9 ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    18bc:	0f 1f 40 00          	nopl   0x0(%rax)
+    18c0:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    18c3:	7a 78                	jp     193d <_Z12inferenceTPGv+0x6ad>
+    18c5:	ba 01 00 00 00       	mov    $0x1,%edx
+    18ca:	0f 28 ca             	movaps %xmm2,%xmm1
+    18cd:	0f 2f c1             	comiss %xmm1,%xmm0
+    18d0:	b8 18 00 00 00       	mov    $0x18,%eax
+    18d5:	0f 82 5a fe ff ff    	jb     1735 <_Z12inferenceTPGv+0x4a5>
+    18db:	e9 d4 f9 ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    18e0:	0f 2e e4             	ucomiss %xmm4,%xmm4
+    18e3:	0f 8a c7 03 00 00    	jp     1cb0 <_Z12inferenceTPGv+0xa20>
+    18e9:	b8 16 00 00 00       	mov    $0x16,%eax
+    18ee:	ba 02 00 00 00       	mov    $0x2,%edx
+    18f3:	e9 0c fc ff ff       	jmp    1504 <_Z12inferenceTPGv+0x274>
+    18f8:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    18fb:	ba 02 00 00 00       	mov    $0x2,%edx
+    1900:	0f 8a 2f fe ff ff    	jp     1735 <_Z12inferenceTPGv+0x4a5>
+    1906:	0f 28 cb             	movaps %xmm3,%xmm1
+    1909:	e9 d9 fa ff ff       	jmp    13e7 <_Z12inferenceTPGv+0x157>
+    190e:	b8 14 00 00 00       	mov    $0x14,%eax
+    1913:	e9 9c f9 ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    1918:	b8 08 00 00 00       	mov    $0x8,%eax
+    191d:	e9 92 f9 ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    1922:	31 c0                	xor    %eax,%eax
+    1924:	e9 8b f9 ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    1929:	b8 1b 00 00 00       	mov    $0x1b,%eax
+    192e:	e9 81 f9 ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    1933:	b8 0a 00 00 00       	mov    $0xa,%eax
+    1938:	e9 77 f9 ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    193d:	f3 0f 10 05 bf 16 00 	movss  0x16bf(%rip),%xmm0        # 3004 <_IO_stdin_used+0x4>
+    1944:	00 
+    1945:	0f 28 ca             	movaps %xmm2,%xmm1
+    1948:	ba 01 00 00 00       	mov    $0x1,%edx
+    194d:	e9 7b ff ff ff       	jmp    18cd <_Z12inferenceTPGv+0x63d>
+    1952:	f3 0f 10 05 aa 16 00 	movss  0x16aa(%rip),%xmm0        # 3004 <_IO_stdin_used+0x4>
+    1959:	00 
+    195a:	0f 28 ca             	movaps %xmm2,%xmm1
+    195d:	ba 01 00 00 00       	mov    $0x1,%edx
+    1962:	e9 42 ff ff ff       	jmp    18a9 <_Z12inferenceTPGv+0x619>
+    1967:	f3 0f 10 05 95 16 00 	movss  0x1695(%rip),%xmm0        # 3004 <_IO_stdin_used+0x4>
+    196e:	00 
+    196f:	0f 28 ca             	movaps %xmm2,%xmm1
+    1972:	ba 01 00 00 00       	mov    $0x1,%edx
+    1977:	e9 6b fa ff ff       	jmp    13e7 <_Z12inferenceTPGv+0x157>
+    197c:	0f 2e db             	ucomiss %xmm3,%xmm3
+    197f:	7b 6f                	jnp    19f0 <_Z12inferenceTPGv+0x760>
+    1981:	0f 2e c9             	ucomiss %xmm1,%xmm1
+    1984:	0f 8b 99 00 00 00    	jnp    1a23 <_Z12inferenceTPGv+0x793>
+    198a:	0f 2e e4             	ucomiss %xmm4,%xmm4
+    198d:	0f 8a b4 00 00 00    	jp     1a47 <_Z12inferenceTPGv+0x7b7>
+    1993:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+    1998:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    199b:	0f 8a d0 02 00 00    	jp     1c71 <_Z12inferenceTPGv+0x9e1>
+    19a1:	ba 03 00 00 00       	mov    $0x3,%edx
+    19a6:	0f 28 cc             	movaps %xmm4,%xmm1
+    19a9:	e9 68 fb ff ff       	jmp    1516 <_Z12inferenceTPGv+0x286>
+    19ae:	66 90                	xchg   %ax,%ax
+    19b0:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    19b3:	0f 8a cd 02 00 00    	jp     1c86 <_Z12inferenceTPGv+0x9f6>
+    19b9:	ba 01 00 00 00       	mov    $0x1,%edx
+    19be:	0f 28 ca             	movaps %xmm2,%xmm1
+    19c1:	e9 99 f9 ff ff       	jmp    135f <_Z12inferenceTPGv+0xcf>
+    19c6:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    19cd:	00 00 00 
+    19d0:	0f 2e db             	ucomiss %xmm3,%xmm3
+    19d3:	0f 8a 3d 02 00 00    	jp     1c16 <_Z12inferenceTPGv+0x986>
+    19d9:	0f 2f da             	comiss %xmm2,%xmm3
+    19dc:	73 32                	jae    1a10 <_Z12inferenceTPGv+0x780>
+    19de:	0f 28 ca             	movaps %xmm2,%xmm1
+    19e1:	ba 01 00 00 00       	mov    $0x1,%edx
+    19e6:	e9 3e fe ff ff       	jmp    1829 <_Z12inferenceTPGv+0x599>
+    19eb:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+    19f0:	0f 2e c9             	ucomiss %xmm1,%xmm1
+    19f3:	0f 8a 3f 02 00 00    	jp     1c38 <_Z12inferenceTPGv+0x9a8>
+    19f9:	0f 2f cb             	comiss %xmm3,%xmm1
+    19fc:	73 25                	jae    1a23 <_Z12inferenceTPGv+0x793>
+    19fe:	0f 28 cb             	movaps %xmm3,%xmm1
+    1a01:	b8 14 00 00 00       	mov    $0x14,%eax
+    1a06:	ba 01 00 00 00       	mov    $0x1,%edx
+    1a0b:	e9 eb fa ff ff       	jmp    14fb <_Z12inferenceTPGv+0x26b>
+    1a10:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    1a13:	0f 8a 82 02 00 00    	jp     1c9b <_Z12inferenceTPGv+0xa0b>
+    1a19:	ba 02 00 00 00       	mov    $0x2,%edx
+    1a1e:	e9 e3 fe ff ff       	jmp    1906 <_Z12inferenceTPGv+0x676>
+    1a23:	0f 2e e4             	ucomiss %xmm4,%xmm4
+    1a26:	b8 16 00 00 00       	mov    $0x16,%eax
+    1a2b:	ba 02 00 00 00       	mov    $0x2,%edx
+    1a30:	0f 8b ce fa ff ff    	jnp    1504 <_Z12inferenceTPGv+0x274>
+    1a36:	f3 0f 10 15 ca 15 00 	movss  0x15ca(%rip),%xmm2        # 3008 <_IO_stdin_used+0x8>
+    1a3d:	00 
+    1a3e:	0f 2f d1             	comiss %xmm1,%xmm2
+    1a41:	0f 86 19 02 00 00    	jbe    1c60 <_Z12inferenceTPGv+0x9d0>
+    1a47:	b8 02 00 00 00       	mov    $0x2,%eax
+    1a4c:	e9 63 f8 ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    1a51:	0f 2e d2             	ucomiss %xmm2,%xmm2
+    1a54:	0f 8b 06 fe ff ff    	jnp    1860 <_Z12inferenceTPGv+0x5d0>
+    1a5a:	b8 06 00 00 00       	mov    $0x6,%eax
+    1a5f:	e9 50 f8 ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    1a64:	0f 2e d2             	ucomiss %xmm2,%xmm2
+    1a67:	0f 8b 63 ff ff ff    	jnp    19d0 <_Z12inferenceTPGv+0x740>
+    1a6d:	0f 2e db             	ucomiss %xmm3,%xmm3
+    1a70:	7b 9e                	jnp    1a10 <_Z12inferenceTPGv+0x780>
+    1a72:	b8 16 00 00 00       	mov    $0x16,%eax
+    1a77:	e9 38 f8 ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    1a7c:	0f 2e d2             	ucomiss %xmm2,%xmm2
+    1a7f:	0f 8b 13 fe ff ff    	jnp    1898 <_Z12inferenceTPGv+0x608>
+    1a85:	b8 15 00 00 00       	mov    $0x15,%eax
+    1a8a:	e9 25 f8 ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    1a8f:	0f 2e d2             	ucomiss %xmm2,%xmm2
+    1a92:	0f 8b 28 fe ff ff    	jnp    18c0 <_Z12inferenceTPGv+0x630>
+    1a98:	b8 18 00 00 00       	mov    $0x18,%eax
+    1a9d:	e9 12 f8 ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    1aa2:	0f 2e d2             	ucomiss %xmm2,%xmm2
+    1aa5:	0f 8b 05 ff ff ff    	jnp    19b0 <_Z12inferenceTPGv+0x720>
+    1aab:	b8 1a 00 00 00       	mov    $0x1a,%eax
+    1ab0:	e9 ff f7 ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    1ab5:	f3 0f 10 1d 4b 15 00 	movss  0x154b(%rip),%xmm3        # 3008 <_IO_stdin_used+0x8>
+    1abc:	00 
+    1abd:	0f 2f da             	comiss %xmm2,%xmm3
+    1ac0:	0f 86 19 fa ff ff    	jbe    14df <_Z12inferenceTPGv+0x24f>
+    1ac6:	e9 b6 fe ff ff       	jmp    1981 <_Z12inferenceTPGv+0x6f1>
+    1acb:	f3 0f 10 15 35 15 00 	movss  0x1535(%rip),%xmm2        # 3008 <_IO_stdin_used+0x8>
+    1ad2:	00 
+    1ad3:	b8 06 00 00 00       	mov    $0x6,%eax
+    1ad8:	0f 2f d1             	comiss %xmm1,%xmm2
+    1adb:	0f 87 d3 f7 ff ff    	ja     12b4 <_Z12inferenceTPGv+0x24>
+    1ae1:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    1ae4:	0f 8a 49 fe ff ff    	jp     1933 <_Z12inferenceTPGv+0x6a3>
+    1aea:	0f 28 d1             	movaps %xmm1,%xmm2
+    1aed:	31 d2                	xor    %edx,%edx
+    1aef:	e9 7a fd ff ff       	jmp    186e <_Z12inferenceTPGv+0x5de>
+    1af4:	f3 0f 10 15 0c 15 00 	movss  0x150c(%rip),%xmm2        # 3008 <_IO_stdin_used+0x8>
+    1afb:	00 
+    1afc:	b8 15 00 00 00       	mov    $0x15,%eax
+    1b01:	0f 2f d1             	comiss %xmm1,%xmm2
+    1b04:	0f 87 aa f7 ff ff    	ja     12b4 <_Z12inferenceTPGv+0x24>
+    1b0a:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    1b0d:	0f 8a 0f fe ff ff    	jp     1922 <_Z12inferenceTPGv+0x692>
+    1b13:	0f 28 d1             	movaps %xmm1,%xmm2
+    1b16:	31 d2                	xor    %edx,%edx
+    1b18:	e9 89 fd ff ff       	jmp    18a6 <_Z12inferenceTPGv+0x616>
+    1b1d:	f3 0f 10 15 e3 14 00 	movss  0x14e3(%rip),%xmm2        # 3008 <_IO_stdin_used+0x8>
+    1b24:	00 
+    1b25:	b8 16 00 00 00       	mov    $0x16,%eax
+    1b2a:	0f 2f d1             	comiss %xmm1,%xmm2
+    1b2d:	0f 87 81 f7 ff ff    	ja     12b4 <_Z12inferenceTPGv+0x24>
+    1b33:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    1b36:	0f 8a d2 fd ff ff    	jp     190e <_Z12inferenceTPGv+0x67e>
+    1b3c:	0f 28 d1             	movaps %xmm1,%xmm2
+    1b3f:	31 d2                	xor    %edx,%edx
+    1b41:	e9 47 fd ff ff       	jmp    188d <_Z12inferenceTPGv+0x5fd>
+    1b46:	f3 0f 10 15 ba 14 00 	movss  0x14ba(%rip),%xmm2        # 3008 <_IO_stdin_used+0x8>
+    1b4d:	00 
+    1b4e:	b8 18 00 00 00       	mov    $0x18,%eax
+    1b53:	0f 2f d1             	comiss %xmm1,%xmm2
+    1b56:	0f 87 58 f7 ff ff    	ja     12b4 <_Z12inferenceTPGv+0x24>
+    1b5c:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    1b5f:	0f 8a b3 fd ff ff    	jp     1918 <_Z12inferenceTPGv+0x688>
+    1b65:	0f 28 d1             	movaps %xmm1,%xmm2
+    1b68:	31 d2                	xor    %edx,%edx
+    1b6a:	e9 5b fd ff ff       	jmp    18ca <_Z12inferenceTPGv+0x63a>
+    1b6f:	f3 0f 10 15 91 14 00 	movss  0x1491(%rip),%xmm2        # 3008 <_IO_stdin_used+0x8>
+    1b76:	00 
+    1b77:	b8 1a 00 00 00       	mov    $0x1a,%eax
+    1b7c:	0f 2f d1             	comiss %xmm1,%xmm2
+    1b7f:	0f 87 2f f7 ff ff    	ja     12b4 <_Z12inferenceTPGv+0x24>
+    1b85:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    1b88:	0f 8a 9b fd ff ff    	jp     1929 <_Z12inferenceTPGv+0x699>
+    1b8e:	0f 28 d1             	movaps %xmm1,%xmm2
+    1b91:	31 d2                	xor    %edx,%edx
+    1b93:	e9 26 fe ff ff       	jmp    19be <_Z12inferenceTPGv+0x72e>
+    1b98:	f3 0f 10 15 68 14 00 	movss  0x1468(%rip),%xmm2        # 3008 <_IO_stdin_used+0x8>
+    1b9f:	00 
+    1ba0:	b8 06 00 00 00       	mov    $0x6,%eax
+    1ba5:	0f 2f d1             	comiss %xmm1,%xmm2
+    1ba8:	0f 87 06 f7 ff ff    	ja     12b4 <_Z12inferenceTPGv+0x24>
+    1bae:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    1bb1:	0f 8b 33 ff ff ff    	jnp    1aea <_Z12inferenceTPGv+0x85a>
+    1bb7:	e9 d5 fb ff ff       	jmp    1791 <_Z12inferenceTPGv+0x501>
+    1bbc:	0f 1f 40 00          	nopl   0x0(%rax)
+    1bc0:	f3 0f 10 05 3c 14 00 	movss  0x143c(%rip),%xmm0        # 3004 <_IO_stdin_used+0x4>
+    1bc7:	00 
+    1bc8:	0f 28 ca             	movaps %xmm2,%xmm1
+    1bcb:	ba 01 00 00 00       	mov    $0x1,%edx
+    1bd0:	e9 52 fb ff ff       	jmp    1727 <_Z12inferenceTPGv+0x497>
+    1bd5:	f3 0f 10 15 2b 14 00 	movss  0x142b(%rip),%xmm2        # 3008 <_IO_stdin_used+0x8>
+    1bdc:	00 
+    1bdd:	0f 2f d1             	comiss %xmm1,%xmm2
+    1be0:	0f 86 2f fc ff ff    	jbe    1815 <_Z12inferenceTPGv+0x585>
+    1be6:	e9 82 fe ff ff       	jmp    1a6d <_Z12inferenceTPGv+0x7dd>
+    1beb:	b8 03 00 00 00       	mov    $0x3,%eax
+    1bf0:	31 d2                	xor    %edx,%edx
+    1bf2:	0f 2e e4             	ucomiss %xmm4,%xmm4
+    1bf5:	0f 8a c4 00 00 00    	jp     1cbf <_Z12inferenceTPGv+0xa2f>
+    1bfb:	0f 28 ca             	movaps %xmm2,%xmm1
+    1bfe:	e9 01 f9 ff ff       	jmp    1504 <_Z12inferenceTPGv+0x274>
+    1c03:	31 d2                	xor    %edx,%edx
+    1c05:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    1c08:	0f 8a 24 fc ff ff    	jp     1832 <_Z12inferenceTPGv+0x5a2>
+    1c0e:	0f 28 d9             	movaps %xmm1,%xmm3
+    1c11:	e9 f0 fc ff ff       	jmp    1906 <_Z12inferenceTPGv+0x676>
+    1c16:	f3 0f 10 0d ea 13 00 	movss  0x13ea(%rip),%xmm1        # 3008 <_IO_stdin_used+0x8>
+    1c1d:	00 
+    1c1e:	0f 2f ca             	comiss %xmm2,%xmm1
+    1c21:	0f 87 4b fe ff ff    	ja     1a72 <_Z12inferenceTPGv+0x7e2>
+    1c27:	0f 28 ca             	movaps %xmm2,%xmm1
+    1c2a:	ba 01 00 00 00       	mov    $0x1,%edx
+    1c2f:	eb d4                	jmp    1c05 <_Z12inferenceTPGv+0x975>
+    1c31:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    1c38:	f3 0f 10 0d c8 13 00 	movss  0x13c8(%rip),%xmm1        # 3008 <_IO_stdin_used+0x8>
+    1c3f:	00 
+    1c40:	0f 2f cb             	comiss %xmm3,%xmm1
+    1c43:	0f 87 41 fd ff ff    	ja     198a <_Z12inferenceTPGv+0x6fa>
+    1c49:	0f 28 d3             	movaps %xmm3,%xmm2
+    1c4c:	b8 14 00 00 00       	mov    $0x14,%eax
+    1c51:	ba 01 00 00 00       	mov    $0x1,%edx
+    1c56:	eb 9a                	jmp    1bf2 <_Z12inferenceTPGv+0x962>
+    1c58:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+    1c5f:	00 
+    1c60:	0f 28 e1             	movaps %xmm1,%xmm4
+    1c63:	0f 2e c0             	ucomiss %xmm0,%xmm0
+    1c66:	0f 8b 3a fd ff ff    	jnp    19a6 <_Z12inferenceTPGv+0x716>
+    1c6c:	e9 43 f6 ff ff       	jmp    12b4 <_Z12inferenceTPGv+0x24>
+    1c71:	f3 0f 10 05 8b 13 00 	movss  0x138b(%rip),%xmm0        # 3004 <_IO_stdin_used+0x4>
+    1c78:	00 
+    1c79:	0f 28 cc             	movaps %xmm4,%xmm1
+    1c7c:	ba 03 00 00 00       	mov    $0x3,%edx
+    1c81:	e9 90 f8 ff ff       	jmp    1516 <_Z12inferenceTPGv+0x286>
+    1c86:	f3 0f 10 05 76 13 00 	movss  0x1376(%rip),%xmm0        # 3004 <_IO_stdin_used+0x4>
+    1c8d:	00 
+    1c8e:	0f 28 ca             	movaps %xmm2,%xmm1
+    1c91:	ba 01 00 00 00       	mov    $0x1,%edx
+    1c96:	e9 c4 f6 ff ff       	jmp    135f <_Z12inferenceTPGv+0xcf>
+    1c9b:	f3 0f 10 05 61 13 00 	movss  0x1361(%rip),%xmm0        # 3004 <_IO_stdin_used+0x4>
+    1ca2:	00 
+    1ca3:	0f 28 cb             	movaps %xmm3,%xmm1
+    1ca6:	ba 02 00 00 00       	mov    $0x2,%edx
+    1cab:	e9 37 f7 ff ff       	jmp    13e7 <_Z12inferenceTPGv+0x157>
+    1cb0:	0f 28 e1             	movaps %xmm1,%xmm4
+    1cb3:	b8 16 00 00 00       	mov    $0x16,%eax
+    1cb8:	ba 02 00 00 00       	mov    $0x2,%edx
+    1cbd:	eb a4                	jmp    1c63 <_Z12inferenceTPGv+0x9d3>
+    1cbf:	0f 28 e2             	movaps %xmm2,%xmm4
+    1cc2:	eb 9f                	jmp    1c63 <_Z12inferenceTPGv+0x9d3>
+    1cc4:	e8 97 f3 ff ff       	call   1060 <__stack_chk_fail@plt>
+    1cc9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000001cd0 <_Z2P0v>:
+    1cd0:	f3 0f 1e fa          	endbr64
+    1cd4:	48 8b 05 3d 43 00 00 	mov    0x433d(%rip),%rax        # 6018 <env>
+    1cdb:	f3 0f 10 00          	movss  (%rax),%xmm0
+    1cdf:	f3 0f 58 40 04       	addss  0x4(%rax),%xmm0
+    1ce4:	c3                   	ret
+    1ce5:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1cec:	00 00 00 00 
+
+0000000000001cf0 <_Z2P1v>:
+    1cf0:	f3 0f 1e fa          	endbr64
+    1cf4:	48 8b 05 1d 43 00 00 	mov    0x431d(%rip),%rax        # 6018 <env>
+    1cfb:	66 0f ef c9          	pxor   %xmm1,%xmm1
+    1cff:	f3 0f 10 00          	movss  (%rax),%xmm0
+    1d03:	f3 0f 5e c1          	divss  %xmm1,%xmm0
+    1d07:	c3                   	ret
+    1d08:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+    1d0f:	00 
+
+0000000000001d10 <_Z2P2v>:
+    1d10:	f3 0f 1e fa          	endbr64
+    1d14:	48 8b 05 fd 42 00 00 	mov    0x42fd(%rip),%rax        # 6018 <env>
+    1d1b:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    1d1f:	f3 0f 5e 00          	divss  (%rax),%xmm0
+    1d23:	c3                   	ret
+    1d24:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1d2b:	00 00 00 00 
+    1d2f:	90                   	nop
+
+0000000000001d30 <_Z2P3v>:
+    1d30:	f3 0f 1e fa          	endbr64
+    1d34:	48 8b 05 dd 42 00 00 	mov    0x42dd(%rip),%rax        # 6018 <env>
+    1d3b:	f3 0f 10 00          	movss  (%rax),%xmm0
+    1d3f:	f3 0f 58 c0          	addss  %xmm0,%xmm0
+    1d43:	f3 0f 59 40 04       	mulss  0x4(%rax),%xmm0
+    1d48:	c3                   	ret
+    1d49:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000001d50 <_Z2P4v>:
+    1d50:	f3 0f 1e fa          	endbr64
+    1d54:	48 8b 05 bd 42 00 00 	mov    0x42bd(%rip),%rax        # 6018 <env>
+    1d5b:	f3 0f 10 00          	movss  (%rax),%xmm0
+    1d5f:	f3 0f 5e 40 04       	divss  0x4(%rax),%xmm0
+    1d64:	c3                   	ret
+    1d65:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1d6c:	00 00 00 00 
+
+0000000000001d70 <_Z2P5v>:
+    1d70:	f3 0f 1e fa          	endbr64
+    1d74:	48 8b 05 9d 42 00 00 	mov    0x429d(%rip),%rax        # 6018 <env>
+    1d7b:	66 0f ef c9          	pxor   %xmm1,%xmm1
+    1d7f:	f3 0f 10 00          	movss  (%rax),%xmm0
+    1d83:	f3 0f 59 c8          	mulss  %xmm0,%xmm1
+    1d87:	f3 0f 5c 40 04       	subss  0x4(%rax),%xmm0
+    1d8c:	f3 0f 5f c8          	maxss  %xmm0,%xmm1
+    1d90:	0f 28 c1             	movaps %xmm1,%xmm0
+    1d93:	c3                   	ret
+    1d94:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1d9b:	00 00 00 00 
+    1d9f:	90                   	nop
+
+0000000000001da0 <_Z2P6v>:
+    1da0:	f3 0f 1e fa          	endbr64
+    1da4:	48 8b 05 6d 42 00 00 	mov    0x426d(%rip),%rax        # 6018 <env>
+    1dab:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    1daf:	f3 0f 59 00          	mulss  (%rax),%xmm0
+    1db3:	f3 0f 5f 40 04       	maxss  0x4(%rax),%xmm0
+    1db8:	c3                   	ret
+    1db9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000001dc0 <_Z2P7v>:
+    1dc0:	f3 0f 1e fa          	endbr64
+    1dc4:	48 8b 05 4d 42 00 00 	mov    0x424d(%rip),%rax        # 6018 <env>
+    1dcb:	66 0f ef d2          	pxor   %xmm2,%xmm2
+    1dcf:	0f 28 da             	movaps %xmm2,%xmm3
+    1dd2:	f3 0f 10 40 04       	movss  0x4(%rax),%xmm0
+    1dd7:	f3 0f 10 08          	movss  (%rax),%xmm1
+    1ddb:	f3 0f 5e d8          	divss  %xmm0,%xmm3
+    1ddf:	f3 0f 59 c8          	mulss  %xmm0,%xmm1
+    1de3:	f3 0f 58 cb          	addss  %xmm3,%xmm1
+    1de7:	0f 2f d1             	comiss %xmm1,%xmm2
+    1dea:	76 03                	jbe    1def <_Z2P7v+0x2f>
+    1dec:	0f 28 ca             	movaps %xmm2,%xmm1
+    1def:	f3 0f 5f c8          	maxss  %xmm0,%xmm1
+    1df3:	0f 28 c1             	movaps %xmm1,%xmm0
+    1df6:	c3                   	ret
+    1df7:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+    1dfe:	00 00 
+
+0000000000001e00 <_Z2P8v>:
+    1e00:	f3 0f 1e fa          	endbr64
+    1e04:	48 8b 05 0d 42 00 00 	mov    0x420d(%rip),%rax        # 6018 <env>
+    1e0b:	f3 0f 10 40 04       	movss  0x4(%rax),%xmm0
+    1e10:	f3 0f 58 00          	addss  (%rax),%xmm0
+    1e14:	c3                   	ret
+    1e15:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1e1c:	00 00 00 00 
+
+0000000000001e20 <_Z2P9v>:
+    1e20:	f3 0f 1e fa          	endbr64
+    1e24:	48 8b 05 ed 41 00 00 	mov    0x41ed(%rip),%rax        # 6018 <env>
+    1e2b:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    1e2f:	f3 0f 10 48 04       	movss  0x4(%rax),%xmm1
+    1e34:	f3 0f 58 c1          	addss  %xmm1,%xmm0
+    1e38:	f3 0f 58 c1          	addss  %xmm1,%xmm0
+    1e3c:	c3                   	ret
+    1e3d:	0f 1f 00             	nopl   (%rax)
+
+0000000000001e40 <_Z3P10v>:
+    1e40:	f3 0f 1e fa          	endbr64
+    1e44:	48 8b 05 cd 41 00 00 	mov    0x41cd(%rip),%rax        # 6018 <env>
+    1e4b:	66 0f ef c9          	pxor   %xmm1,%xmm1
+    1e4f:	f3 0f 10 40 04       	movss  0x4(%rax),%xmm0
+    1e54:	f3 0f 5e c1          	divss  %xmm1,%xmm0
+    1e58:	c3                   	ret
+    1e59:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000001e60 <_Z3P11v>:
+    1e60:	f3 0f 1e fa          	endbr64
+    1e64:	48 8b 05 ad 41 00 00 	mov    0x41ad(%rip),%rax        # 6018 <env>
+    1e6b:	66 0f ef d2          	pxor   %xmm2,%xmm2
+    1e6f:	0f 28 c2             	movaps %xmm2,%xmm0
+    1e72:	f3 0f 10 08          	movss  (%rax),%xmm1
+    1e76:	f3 0f 5f 48 04       	maxss  0x4(%rax),%xmm1
+    1e7b:	f3 0f 5c c1          	subss  %xmm1,%xmm0
+    1e7f:	f3 0f 58 c2          	addss  %xmm2,%xmm0
+    1e83:	c3                   	ret
+    1e84:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1e8b:	00 00 00 00 
+    1e8f:	90                   	nop
+
+0000000000001e90 <_Z3P12v>:
+    1e90:	f3 0f 1e fa          	endbr64
+    1e94:	48 8b 05 7d 41 00 00 	mov    0x417d(%rip),%rax        # 6018 <env>
+    1e9b:	f3 0f 10 08          	movss  (%rax),%xmm1
+    1e9f:	f3 0f 10 40 04       	movss  0x4(%rax),%xmm0
+    1ea4:	f3 0f 59 c1          	mulss  %xmm1,%xmm0
+    1ea8:	f3 0f 5c c1          	subss  %xmm1,%xmm0
+    1eac:	c3                   	ret
+    1ead:	0f 1f 00             	nopl   (%rax)
+
+0000000000001eb0 <_Z3P13v>:
+    1eb0:	f3 0f 1e fa          	endbr64
+    1eb4:	48 8b 05 5d 41 00 00 	mov    0x415d(%rip),%rax        # 6018 <env>
+    1ebb:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    1ebf:	f3 0f 10 48 04       	movss  0x4(%rax),%xmm1
+    1ec4:	f3 0f 10 10          	movss  (%rax),%xmm2
+    1ec8:	f3 0f 59 c1          	mulss  %xmm1,%xmm0
+    1ecc:	0f 28 da             	movaps %xmm2,%xmm3
+    1ecf:	f3 0f 5f d9          	maxss  %xmm1,%xmm3
+    1ed3:	f3 0f 59 c3          	mulss  %xmm3,%xmm0
+    1ed7:	f3 0f 5c c2          	subss  %xmm2,%xmm0
+    1edb:	f3 0f 58 c0          	addss  %xmm0,%xmm0
+    1edf:	c3                   	ret
+
+0000000000001ee0 <_Z3P14v>:
+    1ee0:	f3 0f 1e fa          	endbr64
+    1ee4:	48 8b 05 2d 41 00 00 	mov    0x412d(%rip),%rax        # 6018 <env>
+    1eeb:	f3 0f 10 48 04       	movss  0x4(%rax),%xmm1
+    1ef0:	f3 0f 10 00          	movss  (%rax),%xmm0
+    1ef4:	f3 0f 5c c1          	subss  %xmm1,%xmm0
+    1ef8:	f3 0f 59 c1          	mulss  %xmm1,%xmm0
+    1efc:	c3                   	ret
+    1efd:	0f 1f 00             	nopl   (%rax)
+
+0000000000001f00 <_Z3P15v>:
+    1f00:	f3 0f 1e fa          	endbr64
+    1f04:	48 8b 05 0d 41 00 00 	mov    0x410d(%rip),%rax        # 6018 <env>
+    1f0b:	f3 0f 10 00          	movss  (%rax),%xmm0
+    1f0f:	0f 28 c8             	movaps %xmm0,%xmm1
+    1f12:	f3 0f 58 c8          	addss  %xmm0,%xmm1
+    1f16:	f3 0f 5e c1          	divss  %xmm1,%xmm0
+    1f1a:	c3                   	ret
+    1f1b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+
+0000000000001f20 <_Z3P16v>:
+    1f20:	f3 0f 1e fa          	endbr64
+    1f24:	48 8b 05 ed 40 00 00 	mov    0x40ed(%rip),%rax        # 6018 <env>
+    1f2b:	f3 0f 10 00          	movss  (%rax),%xmm0
+    1f2f:	f3 0f 59 c0          	mulss  %xmm0,%xmm0
+    1f33:	c3                   	ret
+    1f34:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1f3b:	00 00 00 00 
+    1f3f:	90                   	nop
+
+0000000000001f40 <_Z3P17v>:
+    1f40:	f3 0f 1e fa          	endbr64
+    1f44:	48 8b 05 cd 40 00 00 	mov    0x40cd(%rip),%rax        # 6018 <env>
+    1f4b:	66 0f ef c9          	pxor   %xmm1,%xmm1
+    1f4f:	f3 0f 10 00          	movss  (%rax),%xmm0
+    1f53:	f3 0f 59 c8          	mulss  %xmm0,%xmm1
+    1f57:	f3 0f 58 c8          	addss  %xmm0,%xmm1
+    1f5b:	f3 0f 5e c1          	divss  %xmm1,%xmm0
+    1f5f:	c3                   	ret
+
+0000000000001f60 <_Z3P18v>:
+    1f60:	f3 0f 1e fa          	endbr64
+    1f64:	48 8b 05 ad 40 00 00 	mov    0x40ad(%rip),%rax        # 6018 <env>
+    1f6b:	66 0f ef c9          	pxor   %xmm1,%xmm1
+    1f6f:	f3 0f 10 00          	movss  (%rax),%xmm0
+    1f73:	f3 0f 59 c0          	mulss  %xmm0,%xmm0
+    1f77:	f3 0f 58 c1          	addss  %xmm1,%xmm0
+    1f7b:	c3                   	ret
+    1f7c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000001f80 <_Z3P19v>:
+    1f80:	f3 0f 1e fa          	endbr64
+    1f84:	48 8b 05 8d 40 00 00 	mov    0x408d(%rip),%rax        # 6018 <env>
+    1f8b:	f3 0f 10 48 04       	movss  0x4(%rax),%xmm1
+    1f90:	0f 28 c1             	movaps %xmm1,%xmm0
+    1f93:	f3 0f 5c 00          	subss  (%rax),%xmm0
+    1f97:	f3 0f 59 c1          	mulss  %xmm1,%xmm0
+    1f9b:	c3                   	ret
+    1f9c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000001fa0 <_Z3P20v>:
+    1fa0:	f3 0f 1e fa          	endbr64
+    1fa4:	48 8b 05 6d 40 00 00 	mov    0x406d(%rip),%rax        # 6018 <env>
+    1fab:	f3 0f 10 48 04       	movss  0x4(%rax),%xmm1
+    1fb0:	0f 28 c1             	movaps %xmm1,%xmm0
+    1fb3:	f3 0f 5e c1          	divss  %xmm1,%xmm0
+    1fb7:	f3 0f 58 c1          	addss  %xmm1,%xmm0
+    1fbb:	c3                   	ret
+    1fbc:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000001fc0 <_Z3P21v>:
+    1fc0:	f3 0f 1e fa          	endbr64
+    1fc4:	48 8b 05 4d 40 00 00 	mov    0x404d(%rip),%rax        # 6018 <env>
+    1fcb:	f3 0f 10 40 04       	movss  0x4(%rax),%xmm0
+    1fd0:	f3 0f 59 c0          	mulss  %xmm0,%xmm0
+    1fd4:	c3                   	ret
+    1fd5:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1fdc:	00 00 00 00 
+
+0000000000001fe0 <_Z3P22v>:
+    1fe0:	f3 0f 1e fa          	endbr64
+    1fe4:	48 8b 05 2d 40 00 00 	mov    0x402d(%rip),%rax        # 6018 <env>
+    1feb:	f3 0f 10 00          	movss  (%rax),%xmm0
+    1fef:	f3 0f 5c 40 04       	subss  0x4(%rax),%xmm0
+    1ff4:	c3                   	ret
+    1ff5:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1ffc:	00 00 00 00 
+
+0000000000002000 <_Z3P23v>:
+    2000:	f3 0f 1e fa          	endbr64
+    2004:	48 8b 05 0d 40 00 00 	mov    0x400d(%rip),%rax        # 6018 <env>
+    200b:	66 0f ef c9          	pxor   %xmm1,%xmm1
+    200f:	f3 0f 10 00          	movss  (%rax),%xmm0
+    2013:	f3 0f 5e c1          	divss  %xmm1,%xmm0
+    2017:	c3                   	ret
+    2018:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+    201f:	00 
+
+0000000000002020 <_Z3P24v>:
+    2020:	f3 0f 1e fa          	endbr64
+    2024:	48 8b 05 ed 3f 00 00 	mov    0x3fed(%rip),%rax        # 6018 <env>
+    202b:	66 0f ef c9          	pxor   %xmm1,%xmm1
+    202f:	f3 0f 10 00          	movss  (%rax),%xmm0
+    2033:	f3 0f c2 c8 01       	cmpltss %xmm0,%xmm1
+    2038:	0f 54 c8             	andps  %xmm0,%xmm1
+    203b:	f3 0f 59 c8          	mulss  %xmm0,%xmm1
+    203f:	f3 0f 5e c1          	divss  %xmm1,%xmm0
+    2043:	c3                   	ret
+    2044:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    204b:	00 00 00 00 
+    204f:	90                   	nop
+
+0000000000002050 <_Z3P25v>:
+    2050:	f3 0f 1e fa          	endbr64
+    2054:	48 8b 05 bd 3f 00 00 	mov    0x3fbd(%rip),%rax        # 6018 <env>
+    205b:	66 0f ef c9          	pxor   %xmm1,%xmm1
+    205f:	f3 0f 10 00          	movss  (%rax),%xmm0
+    2063:	f3 0f 59 c8          	mulss  %xmm0,%xmm1
+    2067:	f3 0f 5e c1          	divss  %xmm1,%xmm0
+    206b:	c3                   	ret
+    206c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000002070 <_Z3P26v>:
+    2070:	f3 0f 1e fa          	endbr64
+    2074:	48 8b 05 9d 3f 00 00 	mov    0x3f9d(%rip),%rax        # 6018 <env>
+    207b:	f3 0f 10 48 04       	movss  0x4(%rax),%xmm1
+    2080:	f3 0f 10 00          	movss  (%rax),%xmm0
+    2084:	f3 0f 59 c1          	mulss  %xmm1,%xmm0
+    2088:	f3 0f 58 c1          	addss  %xmm1,%xmm0
+    208c:	c3                   	ret
+    208d:	0f 1f 00             	nopl   (%rax)
+
+0000000000002090 <_Z3P27v>:
+    2090:	f3 0f 1e fa          	endbr64
+    2094:	48 8b 05 7d 3f 00 00 	mov    0x3f7d(%rip),%rax        # 6018 <env>
+    209b:	66 0f ef db          	pxor   %xmm3,%xmm3
+    209f:	0f 28 d3             	movaps %xmm3,%xmm2
+    20a2:	f3 0f 10 00          	movss  (%rax),%xmm0
+    20a6:	f3 0f 10 48 04       	movss  0x4(%rax),%xmm1
+    20ab:	f3 0f 5c d0          	subss  %xmm0,%xmm2
+    20af:	f3 0f 5e ca          	divss  %xmm2,%xmm1
+    20b3:	0f 28 d3             	movaps %xmm3,%xmm2
+    20b6:	f3 0f c2 d0 01       	cmpltss %xmm0,%xmm2
+    20bb:	0f 54 d0             	andps  %xmm0,%xmm2
+    20be:	0f 2f d9             	comiss %xmm1,%xmm3
+    20c1:	76 03                	jbe    20c6 <_Z3P27v+0x36>
+    20c3:	0f 28 cb             	movaps %xmm3,%xmm1
+    20c6:	f3 0f 58 ca          	addss  %xmm2,%xmm1
+    20ca:	f3 0f 5c c1          	subss  %xmm1,%xmm0
+    20ce:	f3 0f 59 d0          	mulss  %xmm0,%xmm2
+    20d2:	f3 0f 5e c2          	divss  %xmm2,%xmm0
+    20d6:	c3                   	ret
+    20d7:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+    20de:	00 00 
+
+00000000000020e0 <_Z3P28v>:
+    20e0:	f3 0f 1e fa          	endbr64
+    20e4:	48 8b 05 2d 3f 00 00 	mov    0x3f2d(%rip),%rax        # 6018 <env>
+    20eb:	f3 0f 10 40 04       	movss  0x4(%rax),%xmm0
+    20f0:	f3 0f 10 08          	movss  (%rax),%xmm1
+    20f4:	f3 0f 58 c8          	addss  %xmm0,%xmm1
+    20f8:	f3 0f 5e c1          	divss  %xmm1,%xmm0
+    20fc:	c3                   	ret
+    20fd:	0f 1f 00             	nopl   (%rax)
+
+0000000000002100 <_Z3P29v>:
+    2100:	f3 0f 1e fa          	endbr64
+    2104:	48 8b 05 0d 3f 00 00 	mov    0x3f0d(%rip),%rax        # 6018 <env>
+    210b:	f3 0f 10 00          	movss  (%rax),%xmm0
+    210f:	f3 0f 5f 40 04       	maxss  0x4(%rax),%xmm0
+    2114:	c3                   	ret
+    2115:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    211c:	00 00 00 00 
+
+0000000000002120 <_Z3P30v>:
+    2120:	f3 0f 1e fa          	endbr64
+    2124:	48 8b 05 ed 3e 00 00 	mov    0x3eed(%rip),%rax        # 6018 <env>
+    212b:	66 0f ef c9          	pxor   %xmm1,%xmm1
+    212f:	f3 0f 10 40 04       	movss  0x4(%rax),%xmm0
+    2134:	f3 0f 5e 08          	divss  (%rax),%xmm1
+    2138:	f3 0f 5e c1          	divss  %xmm1,%xmm0
+    213c:	c3                   	ret
+    213d:	0f 1f 00             	nopl   (%rax)
+
+0000000000002140 <_Z3P31v>:
+    2140:	f3 0f 1e fa          	endbr64
+    2144:	48 8b 05 cd 3e 00 00 	mov    0x3ecd(%rip),%rax        # 6018 <env>
+    214b:	f3 0f 10 48 04       	movss  0x4(%rax),%xmm1
+    2150:	f3 0f 10 00          	movss  (%rax),%xmm0
+    2154:	0f 28 d1             	movaps %xmm1,%xmm2
+    2157:	0f 28 d8             	movaps %xmm0,%xmm3
+    215a:	f3 0f 5e d1          	divss  %xmm1,%xmm2
+    215e:	f3 0f 5c d8          	subss  %xmm0,%xmm3
+    2162:	f3 0f 5f d0          	maxss  %xmm0,%xmm2
+    2166:	f3 0f 58 c3          	addss  %xmm3,%xmm0
+    216a:	f3 0f 5c ca          	subss  %xmm2,%xmm1
+    216e:	f3 0f 5c c3          	subss  %xmm3,%xmm0
+    2172:	f3 0f 59 c1          	mulss  %xmm1,%xmm0
+    2176:	c3                   	ret
+    2177:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+    217e:	00 00 
+
+0000000000002180 <_Z3P32v>:
+    2180:	f3 0f 1e fa          	endbr64
+    2184:	48 8b 05 8d 3e 00 00 	mov    0x3e8d(%rip),%rax        # 6018 <env>
+    218b:	66 0f ef c9          	pxor   %xmm1,%xmm1
+    218f:	f3 0f 10 00          	movss  (%rax),%xmm0
+    2193:	f3 0f 5e c1          	divss  %xmm1,%xmm0
+    2197:	f3 0f 5f 40 04       	maxss  0x4(%rax),%xmm0
+    219c:	c3                   	ret
+    219d:	0f 1f 00             	nopl   (%rax)
+
+00000000000021a0 <_Z3P33v>:
+    21a0:	f3 0f 1e fa          	endbr64
+    21a4:	48 8b 05 6d 3e 00 00 	mov    0x3e6d(%rip),%rax        # 6018 <env>
+    21ab:	66 0f ef c9          	pxor   %xmm1,%xmm1
+    21af:	f3 0f 10 00          	movss  (%rax),%xmm0
+    21b3:	f3 0f 5e c1          	divss  %xmm1,%xmm0
+    21b7:	c3                   	ret
+    21b8:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+    21bf:	00 
+
+00000000000021c0 <_Z3P34v>:
+    21c0:	f3 0f 1e fa          	endbr64
+    21c4:	48 8b 05 4d 3e 00 00 	mov    0x3e4d(%rip),%rax        # 6018 <env>
+    21cb:	f3 0f 10 40 04       	movss  0x4(%rax),%xmm0
+    21d0:	f3 0f 5e 00          	divss  (%rax),%xmm0
+    21d4:	c3                   	ret
+    21d5:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    21dc:	00 00 00 00 
+
+00000000000021e0 <_Z3P35v>:
+    21e0:	f3 0f 1e fa          	endbr64
+    21e4:	48 8b 05 2d 3e 00 00 	mov    0x3e2d(%rip),%rax        # 6018 <env>
+    21eb:	66 0f ef c9          	pxor   %xmm1,%xmm1
+    21ef:	f3 0f 10 00          	movss  (%rax),%xmm0
+    21f3:	f3 0f 59 c8          	mulss  %xmm0,%xmm1
+    21f7:	f3 0f 5e c1          	divss  %xmm1,%xmm0
+    21fb:	c3                   	ret
+    21fc:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000002200 <_Z3P36v>:
+    2200:	f3 0f 1e fa          	endbr64
+    2204:	48 8b 05 0d 3e 00 00 	mov    0x3e0d(%rip),%rax        # 6018 <env>
+    220b:	66 0f ef c9          	pxor   %xmm1,%xmm1
+    220f:	f3 0f 10 40 04       	movss  0x4(%rax),%xmm0
+    2214:	f3 0f 5e c0          	divss  %xmm0,%xmm0
+    2218:	f3 0f 5e c1          	divss  %xmm1,%xmm0
+    221c:	c3                   	ret
+
+Disassembly of section .fini:
+
+0000000000002220 <_fini>:
+    2220:	f3 0f 1e fa          	endbr64
+    2224:	48 83 ec 08          	sub    $0x8,%rsp
+    2228:	48 83 c4 08          	add    $0x8,%rsp
+    222c:	c3                   	ret

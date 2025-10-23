@@ -1,0 +1,38 @@
+TYPE_DOUBLE, COEFF_DYNAMIC_OPPENING:1
+INSTRUCTION_LEVEL_ANALYSIS: 0GRAPH_LEVEL_ANALYSIS: 1PENDULUM_TRACE: 0
+NB_SEED: 25
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 1365180540
+ITERATION_NUMBER : 0
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : 1.45996	StartVelocity : 0.362384
+Step	Current	Power
+-1	0.0239	0.078
+7406	0.0231	0.076
+14140	0.0268	0.088
+20871	0.019	0.062
+27646	0.0268	0.088
+34373	0.0233	0.076
+41148	0.0231	0.076
+47922	0.0236	0.078
+54697	0.0268	0.088
+61411	0.0232	0.088
+68186	0.0265	0.088
+74961	0.0268	0.088
+81736	0.0191	0.062
+88510	0.0232	0.088
+95285	0.0266	0.088
+=== C_nbcyclesInterrupt :    325945 cycles
+=== C_nbcyclesCompute :     3709944 cycles
+=== C_ratioInterruptCompute :   8.78571%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 40498.000000 us
+=== T_avg : 40498.000000 us
+=== T_max : 40499.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+END

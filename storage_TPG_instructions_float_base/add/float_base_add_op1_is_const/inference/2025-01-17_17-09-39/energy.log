@@ -1,0 +1,816 @@
+TYPE_DOUBLE, COEFF_DYNAMIC_OPPENING:1
+INSTRUCTION_LEVEL_ANALYSIS: 0GRAPH_LEVEL_ANALYSIS: 1PENDULUM_TRACE: 0
+NB_SEED: 25
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 1365180540
+ITERATION_NUMBER : 0
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : 1.45996	StartVelocity : 0.362384
+Step	Current	Power
+-1	0.0238	0.078
+8122	0.0251	0.082
+15509	0.0251	0.082
+22891	0.0211	0.068
+30322	0.0251	0.082
+37700	0.0251	0.082
+45130	0.0211	0.068
+52561	0.0251	0.082
+59991	0.0212	0.068
+67355	0.0252	0.082
+74786	0.0251	0.082
+82216	0.0212	0.068
+89647	0.0251	0.082
+97077	0.0211	0.068
+=== C_nbcyclesInterrupt :    304703 cycles
+=== C_nbcyclesCompute :     3388203 cycles
+=== C_ratioInterruptCompute :   8.99306%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 1350490027
+ITERATION_NUMBER : 1
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : 1.82274	StartVelocity : -0.283471
+Step	Current	Power
+4502	0.025	0.082
+11932	0.0251	0.082
+19362	0.025	0.082
+26792	0.0251	0.082
+34222	0.025	0.082
+41652	0.0251	0.082
+49082	0.0252	0.082
+56512	0.0252	0.082
+63942	0.0253	0.082
+71372	0.0251	0.082
+78802	0.0251	0.082
+86232	0.0251	0.082
+93662	0.0252	0.082
+=== C_nbcyclesInterrupt :    275943 cycles
+=== C_nbcyclesCompute :     3381822 cycles
+=== C_ratioInterruptCompute :    8.1596%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 783368690
+ITERATION_NUMBER : 2
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : -1.24496	StartVelocity : -0.195469
+Step	Current	Power
+1087	0.0194	0.062
+8517	0.0213	0.068
+15947	0.0252	0.082
+23377	0.0212	0.068
+30807	0.0252	0.082
+38237	0.0213	0.068
+45667	0.0252	0.082
+53097	0.0213	0.068
+60527	0.0253	0.082
+67957	0.0212	0.068
+75387	0.0252	0.082
+82817	0.0214	0.068
+90247	0.0253	0.082
+97677	0.0213	0.068
+=== C_nbcyclesInterrupt :    297181 cycles
+=== C_nbcyclesCompute :     3403404 cycles
+=== C_ratioInterruptCompute :   8.73188%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 1957747793
+ITERATION_NUMBER : 3
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : 0.615816	StartVelocity : -0.167998
+Step	Current	Power
+5102	0.025	0.082
+12532	0.021	0.068
+19962	0.0249	0.082
+27393	0.023	0.076
+34823	0.0249	0.082
+42254	0.0211	0.082
+49684	0.0251	0.082
+57115	0.0247	0.082
+64545	0.0251	0.082
+71976	0.0213	0.082
+79406	0.025	0.082
+86837	0.025	0.082
+94267	0.025	0.082
+=== C_nbcyclesInterrupt :    275953 cycles
+=== C_nbcyclesCompute :     3381679 cycles
+=== C_ratioInterruptCompute :   8.16024%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 1303455736
+ITERATION_NUMBER : 4
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : 0.070129	StartVelocity : -0.483168
+Step	Current	Power
+1693	0.0203	0.066
+9124	0.0251	0.082
+16554	0.0251	0.082
+23985	0.025	0.082
+31415	0.0251	0.082
+38846	0.0251	0.082
+46276	0.0251	0.082
+53707	0.0251	0.082
+61137	0.0252	0.082
+68568	0.025	0.082
+75998	0.025	0.082
+83429	0.0251	0.082
+90859	0.0252	0.082
+98290	0.0252	0.082
+=== C_nbcyclesInterrupt :    297167 cycles
+=== C_nbcyclesCompute :     3403142 cycles
+=== C_ratioInterruptCompute :   8.73214%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 719885386
+ITERATION_NUMBER : 5
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : 0.575599	StartVelocity : -0.403278
+Step	Current	Power
+5715	0.0249	0.082
+13146	0.025	0.082
+20576	0.0249	0.082
+28007	0.0211	0.068
+35437	0.0249	0.082
+42868	0.0211	0.068
+50298	0.0251	0.082
+57729	0.0211	0.068
+65159	0.0252	0.082
+72590	0.021	0.068
+80020	0.0251	0.082
+87451	0.0211	0.068
+94881	0.0251	0.082
+=== C_nbcyclesInterrupt :    275951 cycles
+=== C_nbcyclesCompute :     3381669 cycles
+=== C_ratioInterruptCompute :    8.1602%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 1102520059
+ITERATION_NUMBER : 6
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : 2.82801	StartVelocity : -0.824511
+Step	Current	Power
+2305	0.0243	0.078
+9735	0.0249	0.082
+17165	0.021	0.068
+24595	0.021	0.068
+32025	0.0211	0.068
+39455	0.021	0.068
+46885	0.021	0.068
+54315	0.021	0.068
+61745	0.0211	0.068
+69175	0.0208	0.068
+76605	0.0209	0.068
+84035	0.021	0.068
+91465	0.021	0.068
+98895	0.021	0.068
+=== C_nbcyclesInterrupt :    297191 cycles
+=== C_nbcyclesCompute :     3403405 cycles
+=== C_ratioInterruptCompute :   8.73217%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 1726956429
+ITERATION_NUMBER : 7
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : -1.77225	StartVelocity : -0.598954
+Step	Current	Power
+6319	0.025	0.082
+13749	0.0251	0.082
+21179	0.0251	0.082
+28609	0.0251	0.082
+36039	0.025	0.082
+43469	0.0251	0.082
+50899	0.0252	0.082
+58329	0.0251	0.082
+65759	0.0252	0.082
+73189	0.0251	0.082
+80619	0.0252	0.082
+88049	0.0251	0.082
+95479	0.0252	0.082
+=== C_nbcyclesInterrupt :    275941 cycles
+=== C_nbcyclesCompute :     3381832 cycles
+=== C_ratioInterruptCompute :   8.15951%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36924.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 1540383426
+ITERATION_NUMBER : 8
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : 0.29073	StartVelocity : 0.383179
+Step	Current	Power
+2905	0.0248	0.072
+10335	0.0249	0.082
+17766	0.025	0.082
+25196	0.025	0.082
+32626	0.0211	0.068
+40056	0.025	0.082
+47486	0.021	0.068
+54916	0.0249	0.082
+62346	0.0211	0.068
+69776	0.0249	0.082
+77206	0.021	0.068
+84636	0.025	0.082
+92066	0.0211	0.068
+99496	0.0251	0.082
+=== C_nbcyclesInterrupt :    297177 cycles
+=== C_nbcyclesCompute :     3403335 cycles
+=== C_ratioInterruptCompute :   8.73193%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 1681692777
+ITERATION_NUMBER : 9
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : -0.138435	StartVelocity : 0.771787
+Step	Current	Power
+6921	0.025	0.082
+14351	0.0249	0.082
+21781	0.0249	0.082
+29211	0.025	0.082
+36641	0.0243	0.082
+44071	0.0227	0.082
+51501	0.0252	0.082
+58931	0.0251	0.082
+66361	0.0251	0.082
+73791	0.0243	0.082
+81221	0.0227	0.082
+88651	0.025	0.082
+96081	0.0252	0.082
+=== C_nbcyclesInterrupt :    275965 cycles
+=== C_nbcyclesCompute :     3381872 cycles
+=== C_ratioInterruptCompute :   8.16013%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 1714636915
+ITERATION_NUMBER : 10
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : -0.376274	StartVelocity : 0.844181
+Step	Current	Power
+3506	0.0246	0.082
+10936	0.0211	0.068
+18366	0.025	0.082
+25796	0.021	0.072
+33226	0.025	0.082
+40656	0.0211	0.068
+48086	0.025	0.082
+55516	0.0211	0.068
+62946	0.0252	0.082
+70376	0.0209	0.068
+77806	0.0249	0.082
+85236	0.0209	0.068
+92666	0.025	0.082
+=== C_nbcyclesInterrupt :    275953 cycles
+=== C_nbcyclesCompute :     3381825 cycles
+=== C_ratioInterruptCompute :   8.15988%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 304089172
+ITERATION_NUMBER : 11
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : 3.11897	StartVelocity : 0.956508
+Step	Current	Power
+91	0.0238	0.078
+7521	0.0248	0.082
+14952	0.0249	0.082
+22382	0.0234	0.078
+29812	0.021	0.068
+37243	0.025	0.082
+44673	0.021	0.068
+52104	0.025	0.082
+59534	0.0211	0.068
+66965	0.025	0.082
+74395	0.021	0.068
+81826	0.025	0.082
+89256	0.021	0.068
+96687	0.025	0.082
+=== C_nbcyclesInterrupt :    297179 cycles
+=== C_nbcyclesCompute :     3403209 cycles
+=== C_ratioInterruptCompute :   8.73232%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 1649760492
+ITERATION_NUMBER : 12
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : 1.55561	StartVelocity : 0.401413
+Step	Current	Power
+4111	0.0248	0.082
+11541	0.021	0.068
+18971	0.021	0.068
+26401	0.0212	0.068
+33831	0.0212	0.068
+41261	0.0211	0.068
+48691	0.0212	0.068
+56121	0.0212	0.068
+63551	0.0212	0.068
+70981	0.021	0.068
+78411	0.0211	0.068
+85841	0.021	0.068
+93271	0.0211	0.068
+=== C_nbcyclesInterrupt :    275965 cycles
+=== C_nbcyclesCompute :     3381820 cycles
+=== C_ratioInterruptCompute :   8.16025%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 521595368
+ITERATION_NUMBER : 13
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : -2.83168	StartVelocity : 0.12696
+Step	Current	Power
+696	0.0209	0.068
+8126	0.021	0.068
+15556	0.0211	0.068
+22986	0.0211	0.068
+30416	0.0211	0.068
+37846	0.021	0.068
+45276	0.0211	0.068
+52706	0.0211	0.068
+60136	0.0212	0.068
+67566	0.0211	0.068
+74996	0.0211	0.068
+82426	0.0211	0.068
+89856	0.0211	0.068
+97286	0.0212	0.068
+=== C_nbcyclesInterrupt :    297193 cycles
+=== C_nbcyclesCompute :     3403402 cycles
+=== C_ratioInterruptCompute :   8.73223%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 846930886
+ITERATION_NUMBER : 14
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : 2.08587	StartVelocity : 0.530224
+Step	Current	Power
+4711	0.0248	0.082
+12141	0.0249	0.082
+19571	0.0248	0.082
+27002	0.0249	0.082
+34432	0.0248	0.082
+41862	0.025	0.082
+49292	0.025	0.082
+56722	0.025	0.082
+64152	0.0251	0.082
+71582	0.0249	0.082
+79012	0.0249	0.082
+86442	0.0248	0.082
+93872	0.025	0.082
+=== C_nbcyclesInterrupt :    275941 cycles
+=== C_nbcyclesCompute :     3381809 cycles
+=== C_ratioInterruptCompute :   8.15957%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 424238335
+ITERATION_NUMBER : 15
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : -1.21789	StartVelocity : -0.253664
+Step	Current	Power
+1297	0.0227	0.078
+8727	0.0251	0.082
+16157	0.0252	0.082
+23587	0.0252	0.082
+31017	0.0252	0.082
+38447	0.0251	0.082
+45877	0.0251	0.082
+53307	0.0251	0.082
+60737	0.0252	0.082
+68167	0.025	0.082
+75597	0.0251	0.082
+83027	0.0251	0.082
+90457	0.0253	0.082
+97887	0.0253	0.082
+=== C_nbcyclesInterrupt :    297167 cycles
+=== C_nbcyclesCompute :     3403402 cycles
+=== C_ratioInterruptCompute :   8.73147%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 294702567
+ITERATION_NUMBER : 16
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : -0.259126	StartVelocity : -0.0199259
+Step	Current	Power
+5312	0.0248	0.082
+12742	0.0249	0.082
+20173	0.0249	0.082
+27603	0.021	0.068
+35034	0.025	0.082
+42464	0.0211	0.068
+49895	0.0251	0.082
+57325	0.0211	0.068
+64756	0.0251	0.082
+72186	0.021	0.068
+79617	0.0249	0.082
+87047	0.021	0.068
+94478	0.0251	0.082
+=== C_nbcyclesInterrupt :    275951 cycles
+=== C_nbcyclesCompute :     3381675 cycles
+=== C_ratioInterruptCompute :   8.16019%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36924.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 1189641421
+ITERATION_NUMBER : 17
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : 1.36022	StartVelocity : 0.213476
+Step	Current	Power
+1902	0.0247	0.078
+9332	0.0209	0.068
+16762	0.025	0.082
+24192	0.025	0.082
+31622	0.0251	0.082
+39052	0.025	0.082
+46482	0.025	0.082
+53912	0.0249	0.082
+61342	0.0251	0.082
+68772	0.0249	0.082
+76202	0.0249	0.082
+83632	0.0249	0.082
+91062	0.0251	0.082
+98492	0.0251	0.082
+=== C_nbcyclesInterrupt :    297169 cycles
+=== C_nbcyclesCompute :     3403399 cycles
+=== C_ratioInterruptCompute :   8.73154%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 35005211
+ITERATION_NUMBER : 18
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : 0.770326	StartVelocity : 0.0640256
+Step	Current	Power
+5917	0.025	0.082
+13347	0.0247	0.082
+20778	0.0249	0.082
+28208	0.025	0.082
+35638	0.0209	0.068
+43068	0.025	0.082
+50498	0.021	0.068
+57928	0.0251	0.082
+65358	0.0212	0.068
+72788	0.0249	0.082
+80218	0.021	0.068
+87648	0.0249	0.082
+95078	0.0212	0.068
+=== C_nbcyclesInterrupt :    275951 cycles
+=== C_nbcyclesCompute :     3381803 cycles
+=== C_ratioInterruptCompute :   8.15988%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36924.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 2044897763
+ITERATION_NUMBER : 19
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : -0.579199	StartVelocity : 0.326808
+Step	Current	Power
+2503	0.0241	0.078
+9933	0.021	0.068
+17363	0.0251	0.082
+24793	0.025	0.082
+32223	0.0248	0.082
+39653	0.025	0.082
+47083	0.0251	0.082
+54513	0.0251	0.082
+61943	0.0251	0.082
+69373	0.0247	0.082
+76803	0.0249	0.082
+84233	0.025	0.082
+91663	0.0251	0.082
+99093	0.0251	0.082
+=== C_nbcyclesInterrupt :    297169 cycles
+=== C_nbcyclesCompute :     3403355 cycles
+=== C_ratioInterruptCompute :   8.73165%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 596516649
+ITERATION_NUMBER : 20
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : 0.989041	StartVelocity : 0.270441
+Step	Current	Power
+6520	0.021	0.072
+13949	0.025	0.082
+21380	0.0249	0.082
+28810	0.0248	0.082
+36240	0.023	0.082
+43670	0.0215	0.082
+51100	0.0252	0.082
+58530	0.0251	0.082
+65960	0.0249	0.082
+73390	0.0231	0.082
+80820	0.0215	0.082
+88250	0.025	0.082
+95680	0.0251	0.082
+=== C_nbcyclesInterrupt :    275963 cycles
+=== C_nbcyclesCompute :     3381824 cycles
+=== C_ratioInterruptCompute :   8.16018%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 1967513926
+ITERATION_NUMBER : 21
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : 1.62499	StartVelocity : -0.00629404
+Step	Current	Power
+3105	0.0244	0.082
+10534	0.0251	0.082
+17965	0.0252	0.082
+25395	0.0252	0.082
+32825	0.0252	0.082
+40255	0.0251	0.082
+47685	0.0251	0.082
+55115	0.0251	0.082
+62545	0.0252	0.082
+69975	0.0251	0.082
+77405	0.025	0.082
+84835	0.0251	0.082
+92265	0.0251	0.082
+99695	0.0251	0.082
+=== C_nbcyclesInterrupt :    297167 cycles
+=== C_nbcyclesCompute :     3403401 cycles
+=== C_ratioInterruptCompute :   8.73147%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 1804289383
+ITERATION_NUMBER : 22
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : 0.796159	StartVelocity : -0.963432
+Step	Current	Power
+7119	0.0248	0.082
+14548	0.0249	0.082
+21978	0.0241	0.078
+29408	0.0225	0.082
+36838	0.0209	0.082
+44268	0.025	0.082
+51698	0.025	0.082
+59128	0.0242	0.078
+66558	0.0226	0.082
+73988	0.021	0.082
+81418	0.0249	0.082
+88848	0.0249	0.082
+96278	0.0243	0.078
+=== C_nbcyclesInterrupt :    275963 cycles
+=== C_nbcyclesCompute :     3381866 cycles
+=== C_ratioInterruptCompute :   8.16008%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 1025202362
+ITERATION_NUMBER : 23
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : 1.9165	StartVelocity : 0.729376
+Step	Current	Power
+3704	0.0239	0.078
+11134	0.0222	0.072
+18564	0.025	0.082
+25994	0.0212	0.068
+33425	0.0252	0.082
+40855	0.0252	0.082
+48286	0.0251	0.082
+55716	0.0252	0.082
+63147	0.0252	0.082
+70577	0.025	0.082
+78008	0.0251	0.082
+85438	0.0251	0.082
+92869	0.0251	0.082
+=== C_nbcyclesInterrupt :    275945 cycles
+=== C_nbcyclesCompute :     3381645 cycles
+=== C_ratioInterruptCompute :   8.16008%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+##### Log Start Bench #####
+NB_SAMPLES : 1
+SEED : 336465782
+ITERATION_NUMBER : 24
+ID_SAMPLE : 0
+NB_ACTIONS : 100000
+##### Log Start Energy #####
+dataTimeUnit : ms	dataTimerMultiplier : 3	StartAngle : -0.250228	StartVelocity : -0.659404
+Step	Current	Power
+295	0.0238	0.078
+7725	0.0249	0.082
+15155	0.025	0.082
+22585	0.025	0.082
+30016	0.025	0.082
+37446	0.021	0.068
+44877	0.025	0.082
+52307	0.0211	0.068
+59738	0.025	0.082
+67168	0.0211	0.068
+74599	0.025	0.082
+82029	0.021	0.068
+89460	0.0249	0.082
+96890	0.0211	0.068
+=== C_nbcyclesInterrupt :    297179 cycles
+=== C_nbcyclesCompute :     3403202 cycles
+=== C_ratioInterruptCompute :   8.73234%
+##### Log End Energy #####
+##### Log Start Timing #####
+=== T_min : 36925.000000 us
+=== T_avg : 36925.000000 us
+=== T_max : 36926.000000 us
+##### Log End Timing #####
+##### Log End Bench #####
+END

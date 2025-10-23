@@ -55,12 +55,15 @@ private:
 	/// Current step during inference, -1 otherwise. Used by interrupt code and for debug.
 	volatile int currentStep;
 
+    /// Setter for velocity.
+    void setVelocity(double newValue);
 
     /// Setter for angle state.
     void setAngle(double newValue);
 
-    /// Setter for velocity.
-    void setVelocity(double newValue);
+    void setThird(double newValue);
+
+    void setForth(double newValue);
 public:
     /// Current angle and velocity provided to the LearningAgent :
     /// - currentState[0] --> Current angle of the pendulum in [-M_PI; M_PI]
@@ -69,9 +72,9 @@ public:
     double currentState[2];
 
     #if TYPE_INT == 1
-    int modifiedState[2];
+    int modifiedState[4];
     #else
-    double modifiedState[2];
+    float modifiedState[4];
     #endif
 
     /**
@@ -86,6 +89,8 @@ public:
 			currentState[1] = 0.0;
             modifiedState[0] = 0;
 			modifiedState[1] = 0;
+            modifiedState[2] = 0;
+            modifiedState[3] = 0;
 	};
 
     /// Getter for angle state.
@@ -100,7 +105,8 @@ public:
     /// Reset the environment.
     void reset(size_t seed = 0);
 
-    void reset(double initalAngle, double initialVelocity);
+    void reset(double initalAngle, double initialVelocity, double thirdValue, double forthValue);
+
 
 	/**
 	* \brief Get the action from its associated ID.
@@ -117,10 +123,9 @@ public:
      */
     void doAction(uint64_t& actionID);
 
-    /// Start nbSteps inferences and simulation steps using the code gen TPG.
+    /// Start nbSteps inferences and simulation steps using the TPG from codegen
+    /// updates current step
     void startInference(int nbSteps);
-
-
 };
 
 inline int PendulumExecutionEnvironment::getCurrentStep() const { return this->currentStep; }

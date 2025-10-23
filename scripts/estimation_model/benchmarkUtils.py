@@ -5,32 +5,35 @@ from datetime import datetime
 import numpy as np
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error, mean_absolute_percentage_error
-from spearman import Spearman
+from estimation_model.spearman import Spearman
 import math 
-from fidelity import Fidelity
+from estimation_model.fidelity import Fidelity
+from matplotlib.cm import get_cmap
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+
 
 class BenchmarkUtils:
     def __init__(self, base_path):
         self.base_path = base_path
 
-    # inside the inference/ folder, find the most recent folder (ordered by date of creation)
-    def find_most_recent_folder(self, folder_list):
+    def find_most_recent_folder(self, folder_list: list) -> str | None:
+        """Finds the most recent folder based on its date-formatted name."""
         date_format = "%Y-%m-%d_%H-%M-%S"
         date_folders = []
         
         for folder in folder_list:
             try:
-                # creates a datetime object from the given string.
                 folder_date = datetime.strptime(folder, date_format)
                 date_folders.append((folder_date, folder))
             except ValueError:
-                self.print_colored(f"Skipping folder {folder}: Incorrect date format.", "red")
+                print_colored(f"Skipping folder {folder}: Incorrect date format.", "red")
                 continue
         
         if not date_folders:
             print("No valid date-formatted folders found.")
             return None
-        
+    
         most_recent_folder = max(date_folders, key=lambda x: x[0])[1]
         return most_recent_folder
 
@@ -109,7 +112,7 @@ class BenchmarkUtils:
     #   "singleInstructionstdDevEnergyConsumption": 1.0229
     # }
 
-    def import_instruction_level_analysis(self, instructions_folder_path):
+    def import_instruction_level_measurements(self, instructions_folder_path):
    
         # Check if the instructions_folder_path directory exists
         if not os.path.exists(instructions_folder_path):
@@ -120,7 +123,7 @@ class BenchmarkUtils:
         subfolders = [item for item in os.listdir(instructions_folder_path) if os.path.isdir(os.path.join(instructions_folder_path, item))]
 
         # Create a dictionary to store the single_instruction sections from energy_data.json
-        dic_instruction_level_analysis = {}
+        dic_instruction_level_measurements = {}
 
         # Loop through each subfolder (X, Y, Z)
         for subfolder in subfolders:
@@ -143,7 +146,7 @@ class BenchmarkUtils:
                         # Extract the 'singleInstruction' section from the energy_data.json file
                         if 'summary' in energy_data and 'singleInstruction' in energy_data['summary']:
                             # singleInstruction is a key, it can be referenced direclty
-                            dic_instruction_level_analysis[subfolder] = energy_data['summary']['singleInstruction']
+                            dic_instruction_level_measurements[subfolder] = energy_data['summary']['singleInstruction']
                         else:
                             self.print_colored(f"No 'singleInstruction' section found in {energy_data_path}", "red")
                     else:
@@ -153,7 +156,7 @@ class BenchmarkUtils:
             else:
                 self.print_colored(f"Inference path does not exist or is not a directory for {subfolder}", "red")
 
-        return dic_instruction_level_analysis
+        return dic_instruction_level_measurements
 
 
     # shape of Graph traversal informations
@@ -172,13 +175,13 @@ class BenchmarkUtils:
 	# 	}
 	# }
 
-    # def bind_instrSet_dataType_to_seed(data: dic, instrSet_dataType: str):
+    # def bind_dataType_instrSet_to_seed(data: dic, dataType_instrSet: str):
     #     binded_data = {}
     #     for key in data:
-    #         binded_data[(instrSet_dataType, key)] = data[key]
+    #         binded_data[(dataType_instrSet, key)] = data[key]
     #     return binded_data
 
-    def import_graph_informations(self, tpg_folder_path):
+    def import_graph_traversal_informations(self, tpg_folder_path):
 
         # Check if the tpg_folder_path directory exists
         if not os.path.exists(tpg_folder_path):
@@ -186,7 +189,7 @@ class BenchmarkUtils:
             exit(1)
 
         # Initialize an empty dictionary to store traversal information
-        dic_graph_informations = {}
+        dic_graph_traversal_informations = {}
 
         # Get the list of subfolders (X, Y, Z, etc.) in the tpg folder
         subfolders = [item for item in os.listdir(tpg_folder_path) if os.path.isdir(os.path.join(tpg_folder_path, item))]
@@ -204,23 +207,23 @@ class BenchmarkUtils:
                         data = json.load(file)
 
                         # seed: {nbEvalProg, nbEvalTeams, ...} -> (double_base, seed): {nbEvalProg, nbEvalTeams, ...}
-                        binded_data = (lambda data, instrSet_dataType: {(instrSet_dataType, key): value for key, value in data.items()})(data, subfolder)
+                        binded_data = (lambda data, dataType_instrSet: {(dataType_instrSet, key): value for key, value in data.items()})(data, subfolder)
 
                         for values in binded_data.values():
                             # convert string to list of int 
                             values['traceTeamIds']  = [int(item) for item in values.get('traceTeamIds').split(", ")]    
 
-                        # Update dic_graph_informations with data from the current file
-                        dic_graph_informations.update(binded_data)
+                        # Update dic_graph_traversal_informations with data from the current file
+                        dic_graph_traversal_informations.update(binded_data)
                 except Exception as e:
                     self.print_colored(f"Error reading {json_file_path}: {e}", "red")
             else:
                 self.print_colored(f"No executionInfos.json found in {json_file_path}.", "red")
 
-        return dic_graph_informations
+        return dic_graph_traversal_informations
 
 
-    # Shape of graph traversal analysis
+    # Shape of graph traversal measurements
 
     # "1125898167": {
     #     "singleTraversal": {
@@ -233,10 +236,10 @@ class BenchmarkUtils:
     #     }
     # }
 
-    def import_graph_traversal_analysis(self, tpg_folder_path):
+    def import_graph_traversal_measurements(self, tpg_folder_path):
 
-        # Initialize an empty dictionary to store traversal analysis
-        dic_graph_traversal_analysis = {}
+        # Initialize an empty dictionary to store traversal measurements
+        dic_graph_traversal_measurements = {}
 
         # Get the list of subfolders (X, Y, Z, etc.) in the graph_traversal_informations folder
         subfolders = [item for item in os.listdir(tpg_folder_path) if os.path.isdir(os.path.join(tpg_folder_path, item))]
@@ -264,7 +267,7 @@ class BenchmarkUtils:
                         for seed_number, seed_data in energy_data.items():
                             if 'singleTraversal' in seed_data:
                                 # Store data by seed number and subfolder
-                                dic_graph_traversal_analysis[(subfolder, seed_number)] = seed_data['singleTraversal']
+                                dic_graph_traversal_measurements[(subfolder, seed_number)] = seed_data['singleTraversal']
                             else:
                                 self.print_colored(f"No 'singleTraversal' section found for seed {seed_number} in {energy_data_path}", "red")
                     else:
@@ -274,24 +277,24 @@ class BenchmarkUtils:
             else:
                 self.print_colored(f"Inference path does not exist or is not a directory for {subfolder}", "red")
 
-        # rescale data from graph traversal analysis
-        if dic_graph_traversal_analysis:
-            for key in dic_graph_traversal_analysis:
+        # rescale data from graph traversal measurements
+        if dic_graph_traversal_measurements:
+            for key in dic_graph_traversal_measurements:
                 # time
-                dic_graph_traversal_analysis[key]['singleTraversalAverageExecutionTime'] = \
-                    round(dic_graph_traversal_analysis[key]['singleTraversalAverageExecutionTime'] * 1000, 4)
-                dic_graph_traversal_analysis[key]['singleTraversalStdDevExecutionTime'] = \
-                    round(dic_graph_traversal_analysis[key]['singleTraversalStdDevExecutionTime'] * 1000, 4) 
-                dic_graph_traversal_analysis[key]['singleTraversalexecutionTimeUnit'] = "ns"
+                dic_graph_traversal_measurements[key]['singleTraversalAverageExecutionTime'] = \
+                    round(dic_graph_traversal_measurements[key]['singleTraversalAverageExecutionTime'] * 1000, 4)
+                dic_graph_traversal_measurements[key]['singleTraversalStdDevExecutionTime'] = \
+                    round(dic_graph_traversal_measurements[key]['singleTraversalStdDevExecutionTime'] * 1000, 4) 
+                dic_graph_traversal_measurements[key]['singleTraversalexecutionTimeUnit'] = "ns"
                 
                 # energy
-                dic_graph_traversal_analysis[key]['singleTraversalAverageEnergyConsumption'] = \
-                    round(dic_graph_traversal_analysis[key]['singleTraversalAverageEnergyConsumption'] * 1000, 4)
-                dic_graph_traversal_analysis[key]['singleTraversalStdDevEnergyConsumption'] = \
-                    round(dic_graph_traversal_analysis[key]['singleTraversalStdDevEnergyConsumption'] * 1000, 4)
-                dic_graph_traversal_analysis[key]['singleTraversalEnergyConsumptionUnit'] = "nJ"
+                dic_graph_traversal_measurements[key]['singleTraversalAverageEnergyConsumption'] = \
+                    round(dic_graph_traversal_measurements[key]['singleTraversalAverageEnergyConsumption'] * 1000, 4)
+                dic_graph_traversal_measurements[key]['singleTraversalStdDevEnergyConsumption'] = \
+                    round(dic_graph_traversal_measurements[key]['singleTraversalStdDevEnergyConsumption'] * 1000, 4)
+                dic_graph_traversal_measurements[key]['singleTraversalEnergyConsumptionUnit'] = "nJ"
 
-        return dic_graph_traversal_analysis
+        return dic_graph_traversal_measurements
 
     # retrieve TPG infos from JSON file generated by executionInfos 
     def import_tpg_infos(self, tpg_folder_path):
@@ -331,24 +334,40 @@ class BenchmarkUtils:
 
 
 
-    def print_colored(self, text, color_name):
+    def print_colored(self, text: str, color_name: str) -> None:
+        """Prints text in a given color."""
         color_dict = {
             "orange": "\033[38;2;255;165;0m",
             "red": "\033[38;2;255;0;0m",
             "green": "\033[38;2;0;255;0m",
             "blue": "\033[38;2;0;0;255m",
             "yellow": "\033[38;2;255;255;0m",
-            # Add more colors as needed
         }
+        
         
         color_code = color_dict.get(color_name.lower(), "\033[0m")  # Defaults to reset if color not found
         reset_color = "\033[0m"
         print(f"{color_code}{text}{reset_color}")
 
+    # func used to extract dataType_instrSet combination 
+    # from the name of a TPG folder
+    def extract_dataType_instrSet(self, s: str):
+        dataTypes = ["int", "double"]
+        instrSets = ["base", "expln"]
+
+        l = []
+        for dT in dataTypes:
+            for iS in instrSets:
+                l.append(dT + "_" + iS)
+        
+        for e in l:
+            if e in s:
+                return e
+        return ""
 
     # compute using estimation model
     def compute_graph_traversal_estimations(self, graph_traversal_informations: dict, 
-        instruction_level_analysis: dict, instructions: dict, dic_tpg_infos: dict):
+        instruction_level_measurements: dict, instructions: dict, dic_tpg_infos: dict):
 
         x_values = [2, 3, 4, 5]
         y_values_double2 = [3.2756, 4.8597, 6.4795, 8.0043] # 2nd batch of measures
@@ -371,19 +390,24 @@ class BenchmarkUtils:
         for key in graph_traversal_informations:
 
             # find cost of programs using instr individual cost and instruction usage
-            instrSet_dataType = key[0]
+            dataType_instrSet = self.extract_dataType_instrSet(key[0])
+            if dataType_instrSet == "":
+                raise ValueError("TPG folder is not named after \"dataType_instrSet + ...\"")
             seed = key[1]
             graph_traversal_estimations[key] = {'program_latency': 0, 'team_latency': 0}
-            for index, instruction in enumerate(instructions[instrSet_dataType]):
+            for index, instruction in enumerate(instructions[dataType_instrSet]):
                 if key[0] == "int_add":
-                    #pourquoi +1
+                    # 1 is the index of the addition in the instruction set
                     graph_traversal_estimations[key]['program_latency'] += \
-                    graph_traversal_informations[key]['nbExecutionForEachInstr'][str(index+1)] *\
-                    instruction_level_analysis[instruction]['singleInstructionExecutionTime']
+                    graph_traversal_informations[key]['nbExecutionForEachInstr']["1"] *\
+                    instruction_level_measurements[instruction]['singleInstructionExecutionTime']
                 else:
-                    graph_traversal_estimations[key]['program_latency'] += \
-                    graph_traversal_informations[key]['nbExecutionForEachInstr'][str(index)] *\
-                    instruction_level_analysis[instruction]['singleInstructionExecutionTime']
+                    # make sure the dic graph_traversal_informations has a key for this instruction 
+                    # (some TPG traversal don't use some/every instruction)
+                    if str(index) in graph_traversal_informations[key]['nbExecutionForEachInstr']:
+                        graph_traversal_estimations[key]['program_latency'] += \
+                        graph_traversal_informations[key]['nbExecutionForEachInstr'][str(index)] *\
+                        instruction_level_measurements[instruction]['singleInstructionExecutionTime']
 
             graph_traversal_estimations[key]['program_latency'] = round(graph_traversal_estimations[key]['program_latency'], 4)
 
@@ -392,7 +416,7 @@ class BenchmarkUtils:
             # Using LinearReg, Predict the corresponding y value for the new x 
             # 1 outgoingEdge is a special value since the linearReg starts with 2 outgoingEdges 
             for nbOutgEdges in graph_traversal_informations[key]['traceTeamIds']:
-                if "int" in instrSet_dataType:
+                if "int" in dataType_instrSet:
                     if nbOutgEdges == 1:
                         graph_traversal_estimations[key]['team_latency'] += 0.5241 # exceptions
                     else:
@@ -406,23 +430,23 @@ class BenchmarkUtils:
         return graph_traversal_estimations
 
     # check if number of keys and each key id are the same 
-    def check_keys(self, graph_traversal_analysis, graph_informations):
-        if len(graph_traversal_analysis.keys()) != len(graph_informations.keys()):
-            raise ValueError("length of graph_traversal_analysis : " + \
-                str(len(graph_traversal_analysis.keys())) + \
-                " differ from length of graph_informations : " + \
-                str(len(graph_informations.keys())))
-        for key in graph_traversal_analysis.keys():
-            if graph_informations.get(key) is None:
-                raise ValueError("graph_traversal_analysis, graph_informations: \
+    def check_keys(self, graph_traversal_measurements, graph_traversal_informations):
+        if len(graph_traversal_measurements.keys()) != len(graph_traversal_informations.keys()):
+            raise ValueError("length of graph_traversal_measurements : " + \
+                str(len(graph_traversal_measurements.keys())) + \
+                " differ from length of graph_traversal_informations : " + \
+                str(len(graph_traversal_informations.keys())))
+        for key in graph_traversal_measurements.keys():
+            if graph_traversal_informations.get(key) is None:
+                raise ValueError("graph_traversal_measurements, graph_traversal_informations: \
                     the keys differ: " + str(key))
 
     # Helper function to print observations and estimaties
-    def print_observation(self, key, observed, observed_unit, predictedP, predictedT, predictedP_ratio, predictedT_ratio, graph_informations=None, display=True):
+    def print_observation(self, key, observed, observed_unit, predictedP, predictedT, predictedP_ratio, predictedT_ratio, graph_traversal_informations=None, display=True):
         if display:
             print(f"{key}: Observed: {observed} {observed_unit}, Predicted_Prog: {predictedP} {observed_unit} ({predictedP_ratio}%), Predicted_Team: {predictedT} {observed_unit} ({predictedT_ratio}%)")
-            if graph_informations:
-                print(f"{graph_informations}")
+            if graph_traversal_informations:
+                print(f"{graph_traversal_informations}")
             print()
 
     # Mean Squared Error (MSE): measures the average squared difference 
@@ -451,38 +475,147 @@ class BenchmarkUtils:
         mape = round(mean_absolute_percentage_error(y_true, y_pred), 4)
         print(f"{label} - MSLE: {msle}, MAE: {mae}, RMSE: {rmse}, MSE: {mse}, my_MSE: {my_mse}, MAPE: {mape}")
 
+    def measurements_plot(self, y_obs, clustering_list, label):
+    
+        orange_lin_reg = 0
+
+        # Create a list of tuples pairing y_obs, and clustering_list
+        tp_list = list(map(lambda a, d: (a, d), y_obs, clustering_list))
+        
+        # Sort the list by the observed values (y_obs)
+        sorted_by_cluster = sorted(tp_list, key=lambda tup: (tup[1], tup[0])) # sorted by 1. cluster id 2. observations
+
+        # Extract sorted y_obs and sorted_clustering_list values
+        sorted_y_obs, sorted_clustering_list = zip(*sorted_by_cluster)
+
+        # Create x values as indices for plotting
+        x = [i + 1 for i in range(len(y_obs))]
+
+        # Add x indices to each tuple
+        sorted_by_cluster = list(map(lambda prev_tup, x: (prev_tup + (x,)), sorted_by_cluster, x))
+        
+        # for tup in sorted_by_cluster:
+        #     print(tup)
+
+        # Create a set of unique graph traversals
+        set_clusters = sorted(set(str(e) for e in sorted_clustering_list))  # Sorted for consistent color order 
+
+        # Fixed colors for stable elements
+        color_obs = "lightblue"
+
+        if orange_lin_reg == 1:
+            color_obs_reg_lin = "orange"
+        else:
+            # Dynamic color map for graph traversals
+            cmap = get_cmap("tab20")  # Choose a colormap with many distinct colors
+            traversal_colors = {
+                gt: (*cmap(idx / len(set_clusters))[:3], 1.0)  # Keep RGB values, force Alpha to 1.0
+                for idx, gt in enumerate(set_clusters)
+            }
+
+        # Build regressions and plot for each graph traversal
+        for cluster in set_clusters:
+            x_lin = []
+            y_lin_obs = []
+            for tup in sorted_by_cluster:
+                if str(tup[1]) == cluster:
+                    y_lin_obs.append(tup[0])
+                    x_lin.append(tup[2])
+
+            # print(f"x_lin {x_lin}")
+            # print(f"y_lin_obs {y_lin_obs}")
+
+            # Prepare data for linear regression
+            x_lin = np.array(x_lin).reshape(-1, 1)
+            y_lin_obs = np.array(y_lin_obs).reshape(-1, 1)
+
+            # Create and fit the linear regression model
+            lin_reg = LinearRegression()
+            lin_reg.fit(x_lin, y_lin_obs)
+
+            y_pred_gt = lin_reg.predict(x_lin)
+
+            # Plot regression line and scatter points for graph traversal
+            if orange_lin_reg ==1:
+                color = color_obs_reg_lin
+            else:
+                color = traversal_colors[cluster]
+            plt.plot(x_lin, y_pred_gt, color=color, label=cluster)
+            plt.scatter(x_lin, y_pred_gt, color=color)
+
+        # Plot observations
+        plt.scatter(x, sorted_y_obs, color=color_obs, alpha=0.5)
+        plt.plot(x, sorted_y_obs, color=color_obs, linestyle="--", label="Actual", alpha=0.5)
+
+        # Custom legend for combined markers and lines
+        custom_legend = [
+            Line2D([0], [0], color=color_obs, linestyle='--', marker='o', markersize=5, label="Actual"),
+        ] + [Line2D([0], [0], color=color_obs_reg_lin if orange_lin_reg == 1 else traversal_colors[gt], 
+                linestyle='-', marker='o', markersize=5, label=gt) for gt in set_clusters]
+
+        plt.xlabel("Design Points", fontweight='bold')
+        plt.ylabel("Time in ns", fontweight='bold')
+        plt.legend(handles=custom_legend, loc="best")
+        plt.show()
+
     # General evaluation function 
-    def evaluate_case(self, graph_traversal_analysis, graph_traversal_estimations, graph_informations, label, display=True):
+    def evaluate_case(self, graph_traversal_measurements, graph_traversal_estimations, graph_traversal_informations, label, cluster_by_graph_traversal, 
+        display=True, use_estimations=False):
+
         y_true, y_pred = [], []
         observations, predictionsP, predictionsT = [], [], []
-        list_graph_traversal = []
-        for key, value in graph_traversal_analysis.items():
+        clustering_list = []
+        for key, value in graph_traversal_measurements.items():
+            # key[0] == label  OR  label is part of key[0] --> double_base_program
             # key[0] is data_type_instr_set, key[1] is the seed for this estimation 
-            if key[0] == label and (estimation := graph_traversal_estimations.get(key)) is not None:
+                      
+            if label in key[0].lower():
                 
-                # print(graph_informations.get(key))
-                graph_traversal = graph_informations[key]['traceTeamIds']
-                list_graph_traversal.append(graph_traversal)
+                if cluster_by_graph_traversal:
+                    # graph traversal: [0, 4, 8, 9]
+                    clustering_list.append(graph_traversal_informations[key]['traceTeamIds'])
+                else:
+                    # program name: [P1]
+                    # Extract the value after 'P'
+                    match = re.search(r'_P(.+)$', key[0])
+                    if match:
+                        extracted_value = match.group(1)
+                        # print(extracted_value)  # Output: 'X'
+                        clustering_list.append(extracted_value)
+                    else:
+                        # If not found, try matching int_base_XXXX, float_base_XXXXXXX, or double_base_XXX
+                        match = re.search(r'(int|float|double)_base_(.+)$', key[0])
+                        if match:
+                            extracted_value = match.group(2)
+                            # print(extracted_value)  # Output: 'X'
+                            clustering_list.append(extracted_value)
+                        else:
+                            print("No match found")
 
                 observed = value['singleTraversalAverageExecutionTime']
                 observed_unit = value['singleTraversalexecutionTimeUnit']
                 
-                predictedP = estimation['program_latency']
-                predictedT = estimation['team_latency']
-
                 observations.append(observed)
-                predictionsP.append(predictedP)
-                predictionsT.append(predictedT)
-
-                predictedP_ratio = round(predictedP * 100 / observed, 1)
-                predictedT_ratio = round(predictedT * 100 / observed, 1)
-
+                
                 y_true.append(observed)
-                y_pred.append(predictedP + predictedT)
-                #print(graph_informations.get(key))
-                self.print_observation(key, observed, observed_unit, predictedP, predictedT, predictedP_ratio, predictedT_ratio, graph_informations.get(key), display)
+                
+                if (estimation := graph_traversal_estimations.get(key)) is not None:
+                    predictedP = estimation['program_latency']
+                    predictedT = estimation['team_latency']
 
-        # print(list_graph_traversal)
+                    predictionsP.append(predictedP)
+                    predictionsT.append(predictedT)
+
+                    predictedP_ratio = round(predictedP * 100 / observed, 1)
+                    predictedT_ratio = round(predictedT * 100 / observed, 1)
+
+                    y_pred.append(predictedP + predictedT)
+                #print(graph_traversal_informations.get(key))
+                
+                if use_estimations:
+                    self.print_observation(key, observed, observed_unit, predictedP, predictedT, predictedP_ratio, predictedT_ratio, graph_traversal_informations.get(key), display)
+
+        # print(clustering_list)
         sp = Spearman()
 
         # pourcentage
@@ -499,15 +632,18 @@ class BenchmarkUtils:
 
         # Display fidelity - Spearman's rank correlation
         #print(f"tolerance: {tolerance} ns")
-        
-        spearman_rho_P = round(sp.spearman_rank_correlation(observations, predictionsP, tolerance), 4)
-        print(f"Programs fidelity: {spearman_rho_P}")
 
-        spearman_rho_T = round(sp.spearman_rank_correlation(observations, predictionsT, tolerance), 4)
-        print(f"Teams fidelity: {spearman_rho_T}")
+        if use_estimations:
+            spearman_rho_P = round(sp.spearman_rank_correlation(observations, predictionsP, tolerance), 4)
+            print(f"Programs fidelity: {spearman_rho_P}")
+
+            spearman_rho_T = round(sp.spearman_rank_correlation(observations, predictionsT, tolerance), 4)
+            print(f"Teams fidelity: {spearman_rho_T}")
         
-        self.calculate_metrics(y_true, y_pred, label)
+            self.calculate_metrics(y_true, y_pred, label)
 
         fd = Fidelity()
-        fd.fidelity_plot(observations, predictionsP, predictionsT, list_graph_traversal, label)
-
+        if use_estimations:
+            fd.fidelity_plot(observations, predictionsP, predictionsT, clustering_list, label)
+        else:
+            self.measurements_plot(observations, clustering_list, label)

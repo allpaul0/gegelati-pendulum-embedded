@@ -1,0 +1,14 @@
+// File exported with GEGELATI v1.3.1
+// On the 2024-10-04 09:50:24
+// With the File::TPGGraphDotExporter
+digraph{
+	graph[pad = "0.212, 0.055" bgcolor = lightgray]
+	node[shape=circle style = filled label = ""]
+		T0 [fillcolor="#000000"]
+		P11 [fillcolor="#7bff00" shape=point] //
+		I11 [shape=box fillcolor="#ffffff" label="4|1&1|7#1|4&#92;n0|1&0|6#0|1&#92;n1|0&0|1#0|2&#92;n"]
+		P11 -> I11[style=invis]
+		A0 [fillcolor="#ff3366" shape=box margin=0.03 width=0 height=0 label="0"]
+		T0 -> P11 -> A0
+		{ rank = same T0 }
+}

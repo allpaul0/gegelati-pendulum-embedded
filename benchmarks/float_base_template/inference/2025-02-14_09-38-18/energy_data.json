@@ -1,0 +1,12 @@
+{
+  "1365180540": {
+    "singleTraversal": {
+      "singleTraversalAverageExecutionTime": 0.3812,
+      "singleTraversalStdDevExecutionTime": 0,
+      "singleTraversalexecutionTimeUnit": "us",
+      "singleTraversalAverageEnergyConsumption": 0.0298,
+      "singleTraversalStdDevEnergyConsumption": 0.0,
+      "singleTraversalEnergyConsumptionUnit": "uJ"
+    }
+  }
+}

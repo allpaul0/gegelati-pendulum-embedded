@@ -1,0 +1,114 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-f5ebdc15457944623624.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "Trainer_Generator",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "ExecutionInfos::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ExecutionInfos-Debug-c91562d8cfdff00983f2.json",
+					"name" : "ExecutionInfos",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ExecutionStats::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ExecutionStats-Debug-51ab5f1473e48ff61b5d.json",
+					"name" : "ExecutionStats",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "Generator::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Generator-Debug-0d0cbd46948fd56ce2f9.json",
+					"name" : "Generator",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "PreCalcul::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-PreCalcul-Debug-5838f1b1f7f6d3e81dcc.json",
+					"name" : "PreCalcul",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "SeedsGraphTraversal::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-SeedsGraphTraversal-Debug-fc430893b7a60dd0c2ad.json",
+					"name" : "SeedsGraphTraversal",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "Trainer::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Trainer-Debug-271abe1bbf40980fb958.json",
+					"name" : "Trainer",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "Validation::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Validation-Debug-ee880542b60e68d6f5ed.json",
+					"name" : "Validation",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/paulallaire/dev/gegelati-pendulum-embedded/gegelati-pendulum-embedded/build",
+		"source" : "/home/paulallaire/dev/gegelati-pendulum-embedded/gegelati-pendulum-embedded/Trainer-Generator"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

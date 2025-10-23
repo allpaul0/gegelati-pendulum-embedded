@@ -121,7 +121,7 @@ int main(int argc, char *argv[])
     std::cout << "Number of data sources in the Learning Environment: " << nbDataSources << std::endl;
 
     // Load graph from dot file
-    Environment env(set, pendulumLE.getDataSources(), params.nbRegisters, params.nbProgramConstant);
+    Environment env(set, params, pendulumLE.getDataSources());
     TPG::TPGGraph tpgGraph(env, std::make_unique<TPG::TPGFactoryInstrumented>());
     File::TPGGraphDotImporter tpgGraphDotImporter(dotPath.c_str(), env, tpgGraph);
     tpgGraphDotImporter.importGraph();

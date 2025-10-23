@@ -30,6 +30,8 @@
 #include <iostream>
 #include <unistd.h>
 #include <limits> 
+#include <math.h>
+
 
 #include "PendulumExecutionEnvironment.h"
 #include "TimingBench.h"
@@ -53,6 +55,7 @@
 /* USER CODE BEGIN PD */
 
 #define NB_SAMPLES 1 // 3 
+#define NB_ITERATIONS_FUNC 1
 
 /* USER CODE END PD */
 
@@ -68,11 +71,11 @@
 
 PendulumExecutionEnvironment* pendulumEE_ptr;
 #if INSTRUCTION_LEVEL_ANALYSIS == 1
-    uint32_t nbActions = 1;  // Number of actions per inference
+    uint32_t nbActions = 1e5;  // Number of actions per inference
 #elif INSTRUCTION_LEVEL_ANALYSIS == 0 && GRAPH_LEVEL_ANALYSIS == 1 &&  TYPE_INT == 1
-    uint32_t nbActions = 15000;//20000;  // Set nbActions to 500000 if TYPE_INT is 1
+    uint32_t nbActions = 1e4; //20000;  // Set nbActions to 500000 if TYPE_INT is 1
 #elif INSTRUCTION_LEVEL_ANALYSIS == 0 && GRAPH_LEVEL_ANALYSIS == 1 &&  TYPE_INT == 0
-    uint32_t nbActions = 3000;// 5000;   // Default to 50000 if TYPE_INT is 0
+    uint32_t nbActions = 1e5;//3e3 /// 5e3;   // Default to 50000 if TYPE_INT is 0
 #endif
 double initAngle = 0.0;
 double initVelocity = 0.0;
@@ -93,9 +96,9 @@ const char logEndTiming[] = "##### Log End Timing #####";
 uint32_t seed = 0;  // Seed use to reset the PendulumEnvironment
 extern "C" {
   #if TYPE_INT == 1
-	extern int* in1;
+	extern int* varsLE;
   #else
-	extern double* in1;
+	extern float* varsLE;
   #endif
 }
 
@@ -158,7 +161,7 @@ int main(void)
 	/* == Pendulum Execution Environment === */
 	std::vector<double> availableAction = {0.05, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0};
 	PendulumExecutionEnvironment pendulumEE(availableAction);
-	in1 = pendulumEE.modifiedState;
+	varsLE = pendulumEE.modifiedState;
 	pendulumEE_ptr = &pendulumEE;
 
 
@@ -213,7 +216,7 @@ int main(void)
 #else
     std::cout << "TYPE_DOUBLE, COEFF_DYNAMIC_OPPENING:" << coeff << std::endl;
 #endif
-
+    //std::cout << "HCLK freq:" << HAL_RCC_GetHCLKFreq() << std::endl;
     int ila = INSTRUCTION_LEVEL_ANALYSIS;
     int gla = GRAPH_LEVEL_ANALYSIS;
     int pt = PENDULUM_TRACE;
@@ -222,8 +225,10 @@ int main(void)
               << "PENDULUM_TRACE: " << pt << std::endl;
 
 #if GRAPH_LEVEL_ANALYSIS == 1
+    //int random_number = 7;
+    //int rand_a, rand_b;
     std::cout << "NB_SEED: " << NB_SEED << std::endl;
-    for(int idSeed=0; idSeed<nbSeeds; idSeed++){
+    for(int idSeed=0; idSeed<1; idSeed++){
 #endif
       for(int idSample=0; idSample<NB_SAMPLES; idSample++){
         
@@ -239,7 +244,16 @@ int main(void)
         std::cout << "ITERATION_NUMBER : " << idSeed << std::endl;
         std::cout << "ID_SAMPLE : " << idSample << std::endl;
         std::cout << "NB_ACTIONS : " << nbActions << std::endl;
-        pendulumEE_ptr->reset(angles[idSeed], velocities[idSeed]);
+        
+        // random_number = (random_number * 1103515245 + 12345) & 0x7FFFFFFF; // Linear Congruential Generator (LCG) formula
+        // rand_a = random_number % 10; // Limit result to 0-9
+        // random_number = (random_number * 1103515245 + 12345) & 0x7FFFFFFF;
+        // rand_b = random_number % 10;
+        //pendulumEE_ptr->reset(rand_a, rand_b);
+        
+
+        pendulumEE_ptr->reset(angles[idSeed], velocities[idSeed], third_var[idSeed], fourth_var[idSeed]);
+        //pendulumEE_ptr->setAngle(angles[idSeed]);
 #endif
 
         /* Energy consumption measurements */

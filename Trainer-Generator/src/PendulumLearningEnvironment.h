@@ -95,7 +95,10 @@ public:
 	virtual std::vector<std::reference_wrapper<const Data::DataHandler>> getDataSources() override;
 
 	/// Inherited via LearningEnvironment
-	virtual void reset(size_t seed = 0, Learn::LearningMode mode = Learn::LearningMode::TRAINING) override;
+	virtual void reset(size_t seed = 0, 
+					   Learn::LearningMode mode = Learn::LearningMode::TRAINING,
+					   uint16_t iterationNumber = 0, 
+					   uint64_t generationNumber = 0) override;
 
 	/**
 	* \brief Get the action from its associated ID.
@@ -103,10 +106,10 @@ public:
 	* \param[in] actionID the integer representing the selected action.
 	* \return the torque applied to the pendulum.
 	*/
-	double getActionFromID(const uint64_t& actionID);
+	double getActionFromID(const double& actionID);
 
 	/// Inherited via LearningEnvironment
-	virtual void doAction(uint64_t actionID) override;
+	virtual void doAction(double actionID) override;
 
 	/// Inherited via LearningEnvironment
 	virtual bool isCopyable() const override;
